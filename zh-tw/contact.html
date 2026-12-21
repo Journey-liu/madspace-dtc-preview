@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聯絡 MadSpace（邁思創新） | 專案評估</title>
+<meta name="description" content="提交產品、目標市場和上線計畫，諮詢海外眾籌、全球公關或電商代營運。MadSpace（邁思創新） 專家將在 24 小時內回覆。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../assets/img/brand/icon-192.png?v=2">
+<!-- SEO:START -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://madspace-global.com/zh-tw/contact">
+<link rel="alternate" hreflang="zh-CN" href="https://madspace-global.com/zh-cn/contact">
+<link rel="alternate" hreflang="zh-TW" href="https://madspace-global.com/zh-tw/contact">
+<link rel="alternate" hreflang="zh-HK" href="https://madspace-global.com/zh-tw/contact">
+<link rel="alternate" hreflang="zh-MO" href="https://madspace-global.com/zh-tw/contact">
+<link rel="alternate" hreflang="en" href="https://madspace-global.com/en/contact">
+<link rel="alternate" hreflang="x-default" href="https://madspace-global.com/en/contact">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MadSpace（邁思創新）">
+<meta property="og:url" content="https://madspace-global.com/zh-tw/contact">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="聯絡 MadSpace（邁思創新） | 專案評估">
+<meta property="og:description" content="提交產品、目標市場和上線計畫，諮詢海外眾籌、全球公關或電商代營運。MadSpace（邁思創新） 專家將在 24 小時內回覆。">
+<meta property="og:image" content="https://madspace-global.com/assets/img/bg/hero-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="MadSpace 海外眾籌與全球行銷案例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="聯絡 MadSpace（邁思創新） | 專案評估">
+<meta name="twitter:description" content="提交產品、目標市場和上線計畫，諮詢海外眾籌、全球公關或電商代營運。MadSpace（邁思創新） 專家將在 24 小時內回覆。">
+<meta name="twitter:image" content="https://madspace-global.com/assets/img/bg/hero-poster.jpg">
+<meta name="twitter:image:alt" content="MadSpace 海外眾籌與全球行銷案例">
+<!-- SEO:END -->
+<link rel="stylesheet" href="../css/site.css?v=20261216-static1">
+<style>
+  /* contact page — blue theme */
+  .nav:not(.scrolled) .nav-logo img { filter: brightness(0) invert(1); }
+  .nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,.82); }
+  .nav:not(.scrolled) .nav-links a:hover, .nav:not(.scrolled) .nav-links a.active { color: #fff; }
+  .nav:not(.scrolled) .lang-btn { color: #fff; border-color: rgba(255,255,255,.4); }
+  .nav:not(.scrolled) .nav-burger span { background: #fff; }
+  .contact-hero { position: relative; overflow: hidden; min-height: 46vh; display: flex; align-items: center;
+    background: linear-gradient(128deg, #08175A 0%, #0D3ACD 56%, #2B5BFF 100%); }
+  .contact-hero .ch-glow { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 90% at 78% 12%, rgba(127,164,255,.4), transparent 60%),
+                radial-gradient(50% 80% at 8% 100%, rgba(43,91,255,.5), transparent 62%); }
+  .contact-hero .wrap { position: relative; z-index: 1; }
+  .contact-hero h1 { color: #fff; }
+  .contact-hero .lede { color: rgba(255,255,255,.86); max-width: 640px; }
+  .form-title { font-size: 24px; margin-bottom: 6px; }
+  .form-sub { font-size: 15px; color: var(--muted); margin-bottom: 26px; }
+  .contact-form.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .contact-form .field { display: flex; flex-direction: column; min-width: 0; }
+  .contact-form .field.full { grid-column: 1 / -1; }
+  .contact-form label { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
+  .contact-form input, .contact-form textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--line);
+    border-radius: 10px; background: #fff; color: var(--ink); transition: border-color .18s, box-shadow .18s; }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(13,58,205,.12); }
+  .contact-form textarea { min-height: 132px; resize: vertical; }
+  .contact-form .err-msg { display: none; font-size: 12.5px; color: #D64545; margin: 6px 0 0; }
+  .contact-form .field.invalid .err-msg { display: block; }
+  .contact-form .field.invalid input, .contact-form .field.invalid textarea { border-color: #D64545; }
+  .form-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .form-note a { color: var(--blue); font-weight: 600; }
+  /* blue contact panel */
+  .contact-card { background: linear-gradient(165deg, #0D3ACD 0%, #123FCF 60%, #1E4AD6 100%);
+    color: #fff; border: none; border-radius: var(--r-card); padding: 30px 28px 28px;
+    box-shadow: 0 26px 56px rgba(13,58,205,.28); position: sticky; top: calc(var(--nav-h) + 28px); }
+  .contact-card h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+  .c-row { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .c-label { display: block; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.62); margin-bottom: 3px; letter-spacing: .02em; }
+  .c-val { font-size: 18px; font-weight: 600; color: #fff; transition: color .18s; }
+  a.c-val:hover { color: #CFE0FF; }
+  .qr-grid { display: flex; gap: 14px; margin-top: 22px; }
+  .qr-card { flex: 1; min-width: 0; margin: 0; background: #fff; border-radius: 12px; padding: 10px 10px 9px; text-align: center; }
+  .qr-card img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .qr-card figcaption { font-size: 12.5px; color: #2a3350; margin-top: 8px; font-weight: 600; }
+  .qr-single { display: block; max-width: 232px; margin: 22px auto 0; background: #fff; border-radius: 12px; padding: 12px; text-align: center; }
+  .qr-single img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .qr-single figcaption { font-size: 13px; color: #2a3350; margin-top: 9px; font-weight: 600; }
+  /* offices: address-only cards */
+  .office-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+  .office-item { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--blue);
+    border-radius: var(--r-card); padding: 24px 24px 22px; box-shadow: var(--shadow-sm);
+    transition: transform .25s var(--ease-out), box-shadow .3s; }
+  .office-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .office-item h3 { font-size: 18px; margin-bottom: 8px; }
+  .office-item p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.65; }
+  @media (max-width: 1024px) { .contact-card { position: static; } .office-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+  .contact-form.form-grid { grid-template-columns: 1fr; }
+  .office-grid { grid-template-columns: 1fr; }
+  /* the <figure> UA margin is cleared on the base rule; here just tighten the frame
+     so the pair fills ~87% of the narrower row. */
+  .qr-grid { gap: 10px; }
+  .qr-card { padding: 6px 6px 5px; }
+  .qr-card figcaption { font-size: 12px; margin-top: 6px; }
+}
+
+.nav:not(.scrolled) .nav-dropdown-trigger { color: rgba(255,255,255,.82); }
+.nav:not(.scrolled) .nav-dropdown-trigger:hover,
+.nav:not(.scrolled) .nav-item-has-menu.open > .nav-dropdown-trigger { color: #fff; background: rgba(255,255,255,.10); }
+.nav:not(.scrolled) .nav-dropdown-trigger.active { color: #fff; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://madspace-global.com/#organization",
+      "name": "MadSpace",
+      "legalName": "Beijing MadSpace Innovation Technology Co., Ltd.",
+      "alternateName": [
+        "迈思创新",
+        "邁思創新",
+        "MadSpace（迈思创新）",
+        "MadSpace (迈思创新)"
+      ],
+      "location": [
+        {
+          "@type": "Place",
+          "name": "Shenzhen"
+        },
+        {
+          "@type": "Place",
+          "name": "Beijing"
+        },
+        {
+          "@type": "Place",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "Place",
+          "name": "Taipei"
+        },
+        {
+          "@type": "Place",
+          "name": "Tokyo"
+        }
+      ],
+      "subOrganization": {
+        "@type": "Organization",
+        "name": "株式会社ＭａｄＳｐａｃｅイノベーション",
+        "address": {
+          "@id": "https://madspace-global.com/#tokyo"
+        },
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "value": 16
+        },
+        "description": "The Tokyo team includes eight Japanese staff members."
+      },
+      "url": "https://madspace-global.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://madspace-global.com/assets/img/brand/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "w@mad-space.com",
+      "telephone": "+86 186-0107-7190",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "w@mad-space.com",
+        "telephone": "+86 186-0107-7190",
+        "availableLanguage": [
+          "Chinese",
+          "English",
+          "Japanese"
+        ]
+      },
+      "areaServed": [
+        "United States",
+        "Europe",
+        "Japan",
+        "South Korea",
+        "Taiwan"
+      ],
+      "knowsAbout": [
+        "Crowdfunding",
+        "Public relations",
+        "Influencer marketing",
+        "E-commerce operations"
+      ],
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "addressLocality": "Shenzhen",
+          "streetAddress": "Beike Building, 59 Gaoxin South 9th Road, Nanshan District",
+          "addressCountry": "CN"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressLocality": "Beijing",
+          "streetAddress": "Room 501B, Lianmei Building, Chaoyang District",
+          "addressCountry": "CN"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressLocality": "Rolling Hills",
+          "addressRegion": "CA",
+          "postalCode": "90274",
+          "streetAddress": "609 Deep Valley Dr. Suite 200",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressLocality": "New Taipei City",
+          "postalCode": "235",
+          "streetAddress": "5F-2, No. 15, Aly. 11, Ln. 327, Sec. 2, Zhongshan Rd., Zhonghe Dist.",
+          "addressCountry": "TW"
+        },
+        {
+          "@type": "PostalAddress",
+          "@id": "https://madspace-global.com/#tokyo",
+          "addressLocality": "Tokyo",
+          "addressCountry": "JP"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://madspace-global.com/#website",
+      "url": "https://madspace-global.com/",
+      "name": "MadSpace",
+      "alternateName": [
+        "迈思创新",
+        "邁思創新"
+      ],
+      "publisher": {
+        "@id": "https://madspace-global.com/#organization"
+      },
+      "inLanguage": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "ja"
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://madspace-global.com/#primaryimage",
+      "url": "https://madspace-global.com/assets/img/bg/hero-poster.jpg",
+      "width": 1920,
+      "height": 960
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://madspace-global.com/zh-tw/contact#webpage",
+      "url": "https://madspace-global.com/zh-tw/contact",
+      "name": "聯絡 MadSpace（邁思創新） | 專案評估",
+      "description": "提交產品、目標市場和上線計畫，諮詢海外眾籌、全球公關或電商代營運。MadSpace（邁思創新） 專家將在 24 小時內回覆。",
+      "inLanguage": "zh-TW",
+      "dateModified": "2026-12-16",
+      "isPartOf": {
+        "@id": "https://madspace-global.com/#website"
+      },
+      "about": {
+        "@id": "https://madspace-global.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://madspace-global.com/#organization"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://madspace-global.com/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://madspace-global.com/zh-tw/contact#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://madspace-global.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://madspace-global.com/zh-tw/contact#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://madspace-global.com/zh-tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "聯絡 MadSpace",
+          "item": "https://madspace-global.com/zh-tw/contact"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header class="nav" aria-label="主導覽">
+  <div class="nav-inner">
+    <a class="nav-logo" href="./" aria-label="MadSpace 首頁">
+      <img src="../assets/img/brand/logo-horizontal.png" alt="MadSpace" width="120" height="60">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./">首頁</a></li>
+      <li><a href="crowdfunding">海外眾籌</a></li>
+      <li><a href="pr">PR 公關</a></li>
+      <li class="nav-item-has-menu" data-nav-dropdown>
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          代營運 <span class="nav-chev" aria-hidden="true">▾</span>
+        </button>
+        <ul class="nav-dropdown" role="menu">
+          <li role="none"><a href="dtc" role="menuitem">獨立站建置與營運</a></li>
+          <li role="none"><a href="operation" role="menuitem">電商平台代營運</a></li>
+        </ul>
+      </li>
+      <li><a href="cases">成功案例</a></li>
+      <li><a href="about">關於我們</a></li>
+    </ul>
+    <div class="lang">
+      <button class="lang-btn" aria-haspopup="true" aria-expanded="false">繁體中文 ▾</button>
+      <ul class="lang-menu">
+        <li><a href="../zh-cn/contact" data-lang="zh-cn">简体中文</a></li>
+        <li><a href="../zh-tw/contact" data-lang="zh-tw" class="current">繁體中文</a></li>
+        <li><a href="../en/contact" data-lang="en">English</a></li>
+        <li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="contact" aria-current="page">聯絡我們</a>
+    <button class="nav-burger" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ BLUE HERO ============ -->
+  <section class="contact-hero">
+    <div class="ch-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 class="reveal">聯絡我們，聊聊您的專案</h1>
+      <p class="lede reveal" style="--i:1">留下您的產品資訊，眾籌專家將在 24 小時內回覆，為您評估歐美、日本、韓國、台灣四地出海方案。</p>
+    </div>
+  </section>
+
+  <!-- ============ FORM + CONTACT CARD ============ -->
+  <section class="section-tight">
+    <div class="wrap grid-2 contact-wrap">
+      <div class="reveal-l">
+        <h2 class="form-title">獲取免費海外市場評估</h2>
+        <p class="form-sub">填寫以下資訊，我們會為您媒合合適的海外眾籌 / PR 公關 / 品牌代營運方案。</p>
+        <form class="contact-form form-grid" novalidate aria-label="海外市場評估諮詢表單"
+              data-mail-subject="官網海外市場評估諮詢"
+              data-mail-tpl="姓名: {name}\n公司/品牌: {company}\n電子郵件: {email}\n電話/LINE: {phone}\n產品類別: {category}\n\n{message}">
+          <div class="field">
+            <label for="f-name">您的姓名 *</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name">
+            <p class="err-msg">請填寫此欄位</p>
+          </div>
+          <div class="field">
+            <label for="f-company">公司 / 品牌 *</label>
+            <input id="f-company" name="company" type="text" required autocomplete="organization">
+            <p class="err-msg">請填寫此欄位</p>
+          </div>
+          <div class="field">
+            <label for="f-email">電子郵件 *</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email">
+            <p class="err-msg">請輸入有效的電子郵件地址</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">電話 / LINE（選填）</label>
+            <input id="f-phone" name="phone" type="text" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="f-category">產品類別（選填）</label>
+            <input id="f-category" name="category" type="text" placeholder="如：智慧硬體、消費電子、寵物用品、健康科技…">
+          </div>
+          <div class="field full">
+            <label for="f-message">產品與需求簡介 *</label>
+            <textarea id="f-message" name="message" required placeholder="簡單介紹您的產品、意向服務（海外眾籌 / PR 公關 / 代營運）、目標市場（歐美 / 日本 / 韓國 / 台灣）與上線計畫"></textarea>
+            <p class="err-msg">請填寫此欄位</p>
+          </div>
+          <div class="full">
+            <button class="btn btn-primary" type="submit">送出 <span class="arr">→</span></button>
+          </div>
+        </form>
+        <p class="form-note">或直接來信至 <a href="mailto:w@mad-space.com">w@mad-space.com</a></p>
+      </div>
+
+      <aside class="contact-card reveal-r" aria-label="商務聯絡方式">
+        <h2>商務聯絡</h2>
+        <div class="c-row">
+          <span class="c-label">電子郵件</span>
+          <a class="c-val" href="mailto:w@mad-space.com">w@mad-space.com</a>
+        </div>
+        <div class="c-row">
+          <span class="c-label">電話</span>
+          <a class="c-val num" href="tel:+886988750333">+886 0988-750-333</a>
+        </div>
+        <figure class="qr-single"><img src="../assets/img/contact/line-qr.png" alt="MadSpace LINE QR" loading="lazy"><figcaption>官方 LINE</figcaption></figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ GLOBAL OFFICES (addresses only) ============ -->
+  <section class="section section-tint">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>全球辦公室</h2>
+        <p>深圳、北京、美國洛杉磯、台北與日本東京五地團隊協同，就近對接您的出海專案。</p>
+      </div>
+      <div class="office-grid">
+        <div class="office-item reveal" style="--i:0"><h3>深圳</h3><p>南山區高新南九道 59 號北科大廈</p></div>
+        <div class="office-item reveal" style="--i:1"><h3>北京</h3><p>北京市朝陽區聯美大廈501B</p></div>
+        <div class="office-item reveal" style="--i:2"><h3>美國洛杉磯</h3><p>609 Deep Valley Dr. Suite 200 Rolling Hills, CA 90274</p></div>
+        <div class="office-item reveal" style="--i:3"><h3>台北</h3><p>235 新北市中和區中山路二段 327 巷 11 弄 15 號 5 樓之二</p></div>
+        <div class="office-item reveal" style="--i:4"><h3>日本分公司 · 東京</h3><p>16 人在地團隊，含 8 位日籍同事</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <h4>頁面導覽</h4>
+        <ul>
+          <li><a href="./">首頁</a></li>
+          <li><a href="cases">成功案例</a></li>
+          <li><a href="about">關於我們</a></li>
+          <li><a href="contact">聯絡我們</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>核心服務</h4>
+        <ul>
+          <li><a href="crowdfunding">海外眾籌</a></li>
+          <li><a href="pr">PR 公關</a></li>
+          <li><a href="dtc">獨立站建置與營運</a></li>
+          <li><a href="operation">電商平台代營運</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>全球辦公室</h4>
+        <ul class="footer-offices">
+          <li><b>深圳</b><br>南山區高新南九道 59 號北科大廈</li>
+          <li><b>北京</b><br>北京市朝陽區聯美大廈501B</li>
+          <li><b>美國洛杉磯</b><br>609 Deep Valley Dr. Suite 200 Rolling Hills, CA</li>
+          <li><b>台北</b><br>235 新北市中和區中山路二段 327 巷 11 弄 15 號</li>
+          <li><b>日本分公司 · 東京</b><br>16 人在地團隊，含 8 位日籍同事</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026, MadSpace. All Rights Reserved</span>
+      <div class="footer-lang"><span class="globe" aria-hidden="true">🌐</span><a href="../zh-cn/contact">简体中文</a><a href="../zh-tw/contact" class="on">繁體中文</a><a href="../en/contact">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- video lightbox -->
+<div class="lightbox" role="dialog" aria-label="影片播放">
+  <button class="lightbox-close" aria-label="關閉">✕</button>
+  <video controls playsinline poster="../assets/img/video-poster.jpg"></video>
+</div>
+
+<script src="../js/contact-feedback.js?v=20260817formfeedback1" defer></script>
+<script src="../js/site.js?v=20261216-studies1" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MadSpace 迈思创新</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png?v=2">
+<script>
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('ms-lang'); } catch (e) {}
+  var lang = stored;
+  if (!lang) {
+    var nav = (navigator.language || 'zh-CN').toLowerCase();
+    if (nav.indexOf('zh') === 0) {
+      lang = (nav.indexOf('tw') > -1 || nav.indexOf('hk') > -1 || nav.indexOf('hant') > -1) ? 'zh-tw' : 'zh-cn';
+    } else if (nav.indexOf('ja') === 0) {
+      lang = 'ja';
+    } else {
+      lang = 'en';
+    }
+  }
+  location.replace(lang + '/');
+})();
+</script>
+<style>
+  body { margin:0; display:flex; min-height:100vh; align-items:center; justify-content:center;
+         font-family:'PingFang SC','Microsoft YaHei',sans-serif; background:#FAFBFE; color:#0B1230; }
+  .links a { color:#0D3ACD; margin:0 12px; text-decoration:none; font-size:17px; }
+</style>
+</head>
+<body>
+<noscript>
+  <div class="links">
+    <a href="zh-cn/">简体中文</a><a href="zh-tw/">繁體中文</a>
+    <a href="en/">English</a><a href="ja/">日本語</a>
+  </div>
+</noscript>
+</body>
+</html>
