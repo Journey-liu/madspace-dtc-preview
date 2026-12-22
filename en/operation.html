@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-commerce &amp; Marketplace Operations | MadSpace (迈思创新)</title>
-<meta name="description" content="MadSpace (迈思创新) runs Shopify stores, paid campaigns and marketplace operations across Amazon, Rakuten and major e-commerce platforms in Taiwan.">
+<title>Marketplace Operations | MadSpace</title>
+<meta name="description" content="Full-service marketplace operations on Amazon, Rakuten, TikTok Shop, Shopee, Temu, and Coupang—covering 0-to-1 launch, marketplace ads, and five global warehouse hubs.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="../assets/img/brand/icon-192.png?v=2">
 <!-- SEO:START -->
@@ -18,281 +18,526 @@
 <link rel="alternate" hreflang="ja" href="https://madspace-global.com/ja/operation">
 <link rel="alternate" hreflang="x-default" href="https://madspace-global.com/en/operation">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MadSpace (迈思创新)">
+<meta property="og:site_name" content="MadSpace">
 <meta property="og:url" content="https://madspace-global.com/en/operation">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:title" content="E-commerce &amp; Marketplace Operations | MadSpace (迈思创新)">
-<meta property="og:description" content="MadSpace (迈思创新) runs Shopify stores, paid campaigns and marketplace operations across Amazon, Rakuten and major e-commerce platforms in Taiwan.">
+<meta property="og:title" content="Marketplace Operations | MadSpace">
+<meta property="og:description" content="Scale across top global marketplaces with 0-to-1 launch, marketplace advertising, and local warehouse fulfillment.">
 <meta property="og:image" content="https://madspace-global.com/assets/img/bg/hero-poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="960">
-<meta property="og:image:alt" content="MadSpace global crowdfunding and marketing portfolio">
+<meta property="og:image:alt" content="MadSpace Global Marketplace Operations">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="E-commerce &amp; Marketplace Operations | MadSpace (迈思创新)">
-<meta name="twitter:description" content="MadSpace (迈思创新) runs Shopify stores, paid campaigns and marketplace operations across Amazon, Rakuten and major e-commerce platforms in Taiwan.">
+<meta name="twitter:title" content="Marketplace Operations | MadSpace">
+<meta name="twitter:description" content="Scale across top global marketplaces with 0-to-1 launch, marketplace advertising, and local warehouse fulfillment.">
 <meta name="twitter:image" content="https://madspace-global.com/assets/img/bg/hero-poster.jpg">
-<meta name="twitter:image:alt" content="MadSpace global crowdfunding and marketing portfolio">
 <!-- SEO:END -->
-<link rel="stylesheet" href="../css/site.css?v=20261216-static1">
+<link rel="stylesheet" href="../css/site.css?v=20261222-full1">
 <style>
-/* ---- operation page only ---- */
-/* ---- 深色 hero 上的导航配色（滚动后恢复） ---- */
-/* operation hero is light: keep default (dark) nav colors */
-
-/* ---- hero：深色店铺拼贴墙 ---- */
-.hero-op { min-height: 82vh; display: flex; align-items: center; position: relative; overflow: hidden;
-  background: linear-gradient(152deg, #EAF1FE 0%, #F5F8FF 44%, #FFFFFF 100%); }
-.op-hero-viz { position: absolute; right: calc(50% - 50vw); top: 50%; transform: translateY(-50%);
-  width: 54vw; height: 82vh; pointer-events: none; }
-.op-hero-viz svg { position: absolute; right: -1%; bottom: 6%; width: 100%; height: 82%; }
-.hero-op .hero-inner { position: relative; z-index: 1; }
-.hero-op h1 { color: var(--ink); }
-.hero-op h1 em { color: var(--blue); }
-.hero-op .hero-sub { color: var(--body); max-width: 42ch; }
-.hero-op .btn-ghost { color: var(--ink); border-color: rgba(11,18,48,.2); }
-.hero-op .btn-ghost:hover { background: rgba(11,18,48,.04); }
-.op-hero-plats { display: flex; align-items: center; gap: 12px 22px; margin-top: 36px; flex-wrap: wrap; max-width: 560px; }
-.op-hero-plats > span { font-size: 13px; color: var(--muted); font-weight: 600; flex-basis: 100%; margin-bottom: 4px; }
-.op-hero-plats img { height: 24px; width: auto; opacity: .92; }
-@media (max-width: 860px) { .op-hero-viz { opacity: .45; width: 62vw; } }
-
-/* proof strip: real backend screenshots */
-.proof-head { font-size: 19px; margin: 56px 0 8px; }
-.proof-lede { font-size: 15px; color: var(--muted); margin-bottom: 24px; max-width: 62ch; }
-.proof-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.proof-shot {
-  margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .25s var(--ease-out), box-shadow .3s;
+/* ==========================================================================
+   1. Dark Hero Nav Adaptation + Dropdown Safety
+   ========================================================================== */
+.nav-item-has-menu { position: relative; }
+.nav-dropdown-trigger {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 10px; border-radius: 999px; border: 0; background: none;
+  font-size: 15px; font-weight: 500; font-family: inherit; color: var(--ink);
+  white-space: nowrap; cursor: pointer; transition: color .18s, background-color .18s;
 }
-.proof-shot:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.proof-shot .ps-img { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: 14px; }
-.proof-shot .ps-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.proof-shot figcaption { padding: 10px 14px 12px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); line-height: 1.5; }
+.nav-dropdown-trigger:hover,
+.nav-item-has-menu.open > .nav-dropdown-trigger { color: var(--blue); background: var(--blue-soft); }
+.nav-dropdown-trigger.active { color: var(--blue); font-weight: 600; }
+.nav-dropdown-trigger .nav-chev { font-size: 11px; line-height: 1; opacity: .75; transition: transform .2s var(--ease-out); }
+.nav-item-has-menu.open > .nav-dropdown-trigger .nav-chev,
+.nav-item-has-menu:hover > .nav-dropdown-trigger .nav-chev { transform: rotate(180deg); }
 
-/* 12 core functions: icon grid */
-.fn-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-.fn-cell {
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  padding: 18px 10px 16px; text-align: center; box-shadow: var(--shadow-sm);
-  transition: transform .2s var(--ease-out), box-shadow .2s, border-color .2s;
+.nav-dropdown {
+  position: absolute; top: calc(100% + 10px); left: 50%;
+  min-width: 220px; padding: 6px; margin: 0; list-style: none;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity .18s var(--ease-out), transform .18s var(--ease-out), visibility .18s;
+  z-index: 120;
 }
-.fn-cell:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--blue-soft); }
-.fn-cell .ico {
-  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 12px;
+.nav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-item-has-menu:hover > .nav-dropdown,
+.nav-item-has-menu:focus-within > .nav-dropdown,
+.nav-item-has-menu.open > .nav-dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-dropdown li { margin: 0; }
+.nav-dropdown a {
+  display: block; padding: 9px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--ink) !important; white-space: nowrap;
+  transition: background-color .16s, color .16s;
+}
+.nav-dropdown a:hover { background: var(--blue-soft); color: var(--blue) !important; }
+.nav-dropdown a.current { background: var(--blue-tint); color: var(--blue) !important; font-weight: 600; }
+
+.nav-logo img { transition: filter .25s; }
+.nav:not(.scrolled) .nav-logo img { filter: brightness(0) invert(1); }
+.nav:not(.scrolled) .nav-links > li > a,
+.nav:not(.scrolled) .nav-dropdown-trigger { color: rgba(255,255,255,.84); }
+.nav:not(.scrolled) .nav-links > li > a:hover,
+.nav:not(.scrolled) .nav-dropdown-trigger:hover,
+.nav:not(.scrolled) .nav-item-has-menu.open > .nav-dropdown-trigger {
+  color: #fff; background: rgba(255,255,255,.10);
+}
+.nav:not(.scrolled) .nav-dropdown-trigger.active { color: #fff; background: rgba(255,255,255,.12); }
+.nav:not(.scrolled) .lang-btn { color: rgba(255,255,255,.88); border-color: rgba(255,255,255,.22); }
+.nav:not(.scrolled) .lang-btn:hover { color: #fff; border-color: rgba(255,255,255,.55); }
+.nav:not(.scrolled) .nav-burger span { background: #fff; }
+.nav:not(.scrolled) .nav-cta { background: #2254FF; box-shadow: 0 8px 24px rgba(34,84,255,.38); }
+.nav:not(.scrolled) .nav-cta:hover { background: #3665FF; }
+
+@media (max-width: 1200px) {
+  .nav-dropdown-trigger { width: 100%; justify-content: space-between; padding: 13px 10px; border-radius: 10px; font-size: 16px; }
+  .nav:not(.scrolled) .nav-links.open .nav-dropdown-trigger { color: var(--ink); background: transparent; }
+  .nav:not(.scrolled) .nav-links.open .nav-dropdown-trigger:hover,
+  .nav:not(.scrolled) .nav-links.open .nav-item-has-menu.open > .nav-dropdown-trigger { color: var(--blue); background: var(--blue-soft); }
+  .nav:not(.scrolled) .nav-links.open .nav-dropdown-trigger.active { color: var(--blue); }
+  .nav-dropdown {
+    position: static; transform: none !important; opacity: 1; visibility: visible; display: none;
+    min-width: 0; margin: 2px 0 8px 12px; padding: 4px 0 4px 12px;
+    background: transparent; border: 0; border-left: 2px solid var(--blue-tint);
+    border-radius: 0; box-shadow: none;
+  }
+  .nav-dropdown::before { display: none; }
+  .nav-item-has-menu.open > .nav-dropdown,
+  .nav-item-has-menu:focus-within > .nav-dropdown { display: block; }
+  .nav-dropdown a { padding: 9px 10px; }
+}
+
+/* ==========================================================================
+   2. HERO — Midnight Cobalt + Multi-Scale Platform Logo Mosaic
+   ========================================================================== */
+.hero-op-v2 {
+  position: relative;
+  min-height: min(88vh, 800px);
+  display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 44px) 0 64px;
+  overflow: hidden;
+  background: #050A1F;
+  color: #fff;
+}
+.hero-op-v2::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(54% 62% at 76% 42%, rgba(28, 86, 255, .36) 0%, rgba(13, 58, 205, .14) 46%, transparent 74%),
+    radial-gradient(46% 52% at 12% 84%, rgba(13, 58, 205, .28) 0%, transparent 72%),
+    radial-gradient(36% 42% at 52% 8%, rgba(92, 138, 255, .16) 0%, transparent 70%);
+}
+.hero-op-grid-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(76% 76% at 56% 46%, #000 18%, transparent 84%);
+  -webkit-mask-image: radial-gradient(76% 76% at 56% 46%, #000 18%, transparent 84%);
+}
+.hero-op-wrap {
+  position: relative; z-index: 2; max-width: 1280px; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 52px; align-items: center;
+}
+.hero-op-v2 h1 {
+  font-size: clamp(30px, 3.2vw, 45px);
+  line-height: 1.16; letter-spacing: -.03em; font-weight: 700;
+  color: #fff; margin: 0 0 20px; max-width: none;
+}
+.hero-op-v2 h1 em {
+  font-style: normal;
+  background: linear-gradient(95deg, #6EA3FF 0%, #B4D0FF 52%, #FFFFFF 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-op-v2 .hero-sub {
+  font-size: clamp(15.5px, 1.25vw, 18px);
+  color: rgba(218, 228, 255, .78);
+  line-height: 1.65; max-width: 42ch; margin: 0 0 32px;
+}
+.hero-op-v2 .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-hero-glow {
+  background: linear-gradient(135deg, #255BFF 0%, #0D3ACD 100%);
+  color: #fff;
+  box-shadow: 0 14px 36px rgba(24, 82, 255, .42), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn-hero-glow:hover {
+  background: linear-gradient(135deg, #3568FF 0%, #1443DF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(24, 82, 255, .52), inset 0 1px 0 rgba(255,255,255,.32);
+}
+.btn-hero-glass {
+  background: rgba(255,255,255,.06); color: #fff;
+  border-color: rgba(255,255,255,.20);
+  backdrop-filter: blur(8px);
+}
+.btn-hero-glass:hover {
+  background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.42);
+  color: #fff; transform: translateY(-2px);
+}
+.hero-pillars {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 36px;
+  margin-top: 40px; padding-top: 26px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.hero-pillar .v {
+  display: block; font-family: var(--font-latin), var(--font-cjk);
+  font-size: clamp(21px, 2vw, 28px); font-weight: 700; color: #fff;
+  line-height: 1.1; letter-spacing: -.02em;
+}
+.hero-pillar .l { display: block; margin-top: 6px; font-size: 12.5px; color: rgba(197,215,255,.68); }
+
+.hero-logo-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.hero-logo-tile {
+  background: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 22px 48px rgba(2, 8, 28, .44), 0 0 0 1px rgba(255,255,255,.14);
+  transition: transform .28s var(--ease-out), box-shadow .28s;
+}
+.hero-logo-tile:hover {
+  box-shadow: 0 28px 60px rgba(13, 58, 205, .38), 0 0 0 1px rgba(110, 163, 255, .48);
+}
+.hero-logo-tile img { width: auto; max-width: 86%; object-fit: contain; }
+
+.tile-amz {
+  grid-column: 1 / span 7;
+  height: 148px; border-radius: 24px; padding: 16px 32px;
+}
+.tile-amz img { height: 84px; }
+.tile-amz:hover { transform: translateY(-5px); }
+
+.tile-tt {
+  grid-column: 6 / span 7;
+  height: 148px; border-radius: 24px; padding: 16px 32px;
+  transform: translateY(-6px);
+}
+.tile-tt img { height: 82px; }
+.tile-tt:hover { transform: translateY(-11px); }
+
+.tile-rak {
+  grid-column: 8 / span 5;
+  height: 106px; border-radius: 18px; padding: 12px 22px;
+  align-self: end;
+  transform: translateY(-4px);
+}
+.tile-rak img { height: 54px; }
+.tile-rak:hover { transform: translateY(-9px); }
+
+.tile-shp {
+  grid-column: 1 / span 5;
+  height: 112px; border-radius: 18px; padding: 12px 20px;
+  align-self: start;
+  transform: translateY(8px);
+}
+.tile-shp img { height: 70px; max-width: 92%; }
+.tile-shp:hover { transform: translateY(3px); }
+
+.tile-tem {
+  grid-column: 2 / span 5;
+  height: 86px; border-radius: 15px; padding: 10px 20px;
+  transform: translateY(-8px);
+}
+.tile-tem img { height: 46px; }
+.tile-tem:hover { transform: translateY(-13px); }
+
+.tile-cp {
+  grid-column: 7 / span 5;
+  height: 86px; border-radius: 15px; padding: 10px 20px;
+  transform: translateY(4px);
+}
+.tile-cp img { height: 48px; }
+.tile-cp:hover { transform: translateY(-1px); }
+
+/* ==========================================================================
+   3. Onboarding Flow + Split
+   ========================================================================== */
+.sec-head { max-width: 820px; margin-bottom: 36px; }
+.sec-head h2 { text-wrap: balance; margin-bottom: 0; }
+
+.onboard-flow {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  position: relative; counter-reset: ob;
+}
+.ob-step {
+  position: relative; counter-increment: ob;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 22px 18px 20px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s;
+}
+.ob-step:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(13,58,205,.24);
+}
+.ob-step:not(:last-child)::after {
+  content: ''; position: absolute; top: 44px; right: -16px; width: 16px; height: 2px;
+  background: linear-gradient(90deg, rgba(13,58,205,.45), rgba(13,58,205,.18));
+  z-index: 2; pointer-events: none;
+}
+.ob-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 16px;
+}
+.ob-ico {
+  position: relative; width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
   background: linear-gradient(140deg, var(--blue) 0%, #5B85F5 100%);
   box-shadow: 0 10px 22px rgba(13,58,205,.26);
   display: flex; align-items: center; justify-content: center;
 }
-.fn-cell .ico img { width: 24px; height: 24px; filter: brightness(0) invert(1) !important; }
-.fn-cell .fn-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.ob-ico img { width: 21px; height: 21px; filter: brightness(0) invert(1); }
+.ob-ico::after {
+  content: '0' counter(ob); position: absolute; top: -5px; right: -5px;
+  width: 21px; height: 21px; border-radius: 50%; background: #fff;
+  border: 1px solid var(--line); color: var(--blue);
+  font: 700 10.5px/20px var(--font-latin), sans-serif; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.ob-time {
+  font-size: 12px; font-weight: 700; color: var(--blue);
+  background: var(--blue-tint); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.ob-step h3 { font-size: 16px; line-height: 1.35; margin: 0 0 6px; color: var(--ink); }
+.ob-step p { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0; }
 
-/* ad loop: closing return arrow (05 back to 01) */
-.loop-return { position: relative; z-index: 1; margin-top: 8px; }
-.loop-return svg { display: block; width: 100%; height: 58px; }
-.loop-return .lr-label {
-  position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%);
-  font-size: 12.5px; letter-spacing: .08em; color: #8FA8F0; background: var(--blue-ink);
-  padding: 0 16px; white-space: nowrap;
+.coop-split {
+  display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px; margin-top: 22px;
 }
+.coop-box {
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 20px 24px;
+}
+.coop-box.coop-ms {
+  background: linear-gradient(135deg, #F3F7FF 0%, #FFFFFF 100%);
+  border-color: rgba(13,58,205,.20);
+  box-shadow: var(--shadow-sm);
+}
+.coop-tag {
+  display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px;
+}
+.coop-ms .coop-tag { color: var(--blue); }
+.coop-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
+}
+.coop-box:not(.coop-ms) .coop-list { grid-template-columns: 1fr; }
+.coop-list li {
+  position: relative; padding-left: 15px; font-size: 13.5px; color: var(--body); line-height: 1.45;
+}
+.coop-list li::before {
+  content: ''; position: absolute; left: 0; top: 7px; width: 6px; height: 6px;
+  border-radius: 50%; background: #94A3B8;
+}
+.coop-ms .coop-list li::before { background: var(--blue); }
 
-/* marketplace grid-2 helpers */
-.sec-head.tight { margin-bottom: 32px; }
-.plat-half { grid-template-columns: repeat(2, 1fr); }
-.retail-fig { margin: 0; background: #fff; }
-.retail-fig figcaption { padding: 13px 18px 15px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); background: #fff; line-height: 1.6; }
-
-/* strategy flow: 7 snake cards (a-g) */
-.strategy-flow {
-  list-style: none; margin: 0; padding: 0; counter-reset: strat;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
-}
-.sf-card { flex: 1 1 calc((100% - 66px) / 4); max-width: calc((100% - 66px) / 4); }
-.sf-card {
-  counter-increment: strat; position: relative;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm); padding: 22px 20px 20px;
-  transition: transform .25s var(--ease-out), box-shadow .3s;
-}
-.sf-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.sf-card::before {
-  content: counter(strat, upper-latin);
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 10px; background: var(--blue-tint); color: var(--blue);
-  font-family: var(--font-latin), sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 14px;
-}
-.sf-ico {
-  position: absolute; top: 20px; right: 18px; width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(140deg, var(--blue) 0%, #5B85F5 100%); box-shadow: 0 8px 18px rgba(13,58,205,.24);
-  display: flex; align-items: center; justify-content: center;
-}
-.sf-ico img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
-.sf-card p { font-size: 14.5px; color: var(--body); margin: 0; line-height: 1.66; }
-/* neat grid: no snake arrows, no 7-shape */
-@media (max-width: 1024px) {
-  .proof-row { grid-template-columns: repeat(2, 1fr); }
-  .fn-grid { grid-template-columns: repeat(4, 1fr); }
-  .sf-card { flex-basis: calc((100% - 22px) / 2); max-width: calc((100% - 22px) / 2); }
-  .sf-e, .sf-f, .sf-g { grid-column: auto; }
-  .sf-arrow-r::after, .sf-arrow-l::after, .sf-arrow-d::after { display: none; }
-}
-@media (max-width: 900px) {
-  .loop-return { display: none; }
-}
-@media (max-width: 640px) {
-  .proof-row { grid-template-columns: 1fr; }
-  .fn-grid { grid-template-columns: repeat(2, 1fr); }
-  .sf-card { flex-basis: 100%; max-width: 100%; }
-  .hero-op .hero-scrim {
-    background: linear-gradient(180deg, rgba(6,14,46,.95) 0%, rgba(6,14,46,.85) 55%, rgba(8,20,66,.6) 100%);
-  }
-}
-
-/* results metric cards */
-.ops-results { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
-.ops-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
-  padding: 30px 28px; box-shadow: var(--shadow-sm);
-  display: flex; flex-direction: column;
-  transition: transform .25s var(--ease-out), box-shadow .3s;
-}
-.ops-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-.ops-span2 { grid-column: span 2; }
-.ops-span3 { grid-column: span 3; }
-.ops-card h3 { font-size: 21px; margin-bottom: 2px; font-family: var(--font-latin), var(--font-cjk); }
-.ops-logo { height: 30px; width: auto; max-width: 160px; object-fit: contain; object-position: left center; margin-bottom: 16px; }
-.ops-scope { font-size: 13.5px; font-weight: 600; color: var(--blue); display: block; margin-bottom: 20px; }
-.ops-nums { display: flex; gap: 34px; margin-top: auto; flex-wrap: wrap; }
-.ops-nums .num { font-size: 32px; font-weight: 700; color: var(--ink); display: block; letter-spacing: -.01em; }
-.ops-nums small { font-size: 13px; color: var(--muted); }
-.ops-card-blue { background: var(--blue-ink); border-color: transparent; }
-.ops-card-blue h3, .ops-card-blue .ops-nums .num { color: #fff; }
-.ops-card-blue .ops-scope { color: #9DB4F5; }
-.ops-card-blue .ops-nums small { color: rgba(255,255,255,.62); }
-
-/* site-building feature rows (inside grid-2) */
-.site-feats { display: grid; gap: 18px; margin-top: 28px; }
-.site-feat { border-left: 2px solid var(--blue); padding-left: 20px; }
-.site-feat h3 { font-size: 17px; margin-bottom: 4px; }
-.site-feat p { font-size: 14.5px; color: var(--muted); margin: 0; }
-.fn-title { font-size: 19px; margin: 52px 0 18px; }
-
-.build-plat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; align-self: start; margin-top: 64px; }
-.build-plat figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm); padding: 30px 20px; display: flex; flex-direction: column; align-items: center;
-  gap: 14px; transition: transform .25s var(--ease-out), box-shadow .3s; }
-.build-plat figure:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.build-plat img { height: 44px; width: auto; max-width: 94%; object-fit: contain; }
-.build-plat figcaption { font-size: 13px; color: var(--muted); text-align: center; }
-/* platform logo wall with captions */
-.plat-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+/* ==========================================================================
+   4. Marketplace Matrix
+   ========================================================================== */
+.plat-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .plat-wall figure {
   margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card);
-  box-shadow: var(--shadow-sm); padding: 30px 24px 24px; text-align: center;
-  transition: transform .25s var(--ease-out), box-shadow .3s;
+  box-shadow: var(--shadow-sm); padding: 24px 24px 22px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  transition: transform .25s var(--ease-out), box-shadow .3s, border-color .25s;
 }
-.plat-wall figure:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.plat-wall img { height: 48px; width: auto; margin: 0 auto 16px; object-fit: contain; }
-.plat-wall figcaption b { display: block; font-size: 15.5px; color: var(--ink); }
-.plat-wall figcaption span { font-size: 13px; color: var(--muted); }
+.plat-wall figure:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(13,58,205,.24);
+}
+.plat-card-head {
+  width: 100%; height: 66px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.plat-wall img {
+  height: 56px; width: auto; max-width: 176px; object-fit: contain; object-position: left center;
+}
+.plat-wall img.logo-shopee {
+  height: 68px; max-width: 192px;
+}
+.plat-badge {
+  font-size: 12px; font-weight: 600; color: var(--blue);
+  background: var(--blue-tint); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+}
+.plat-wall figcaption { text-align: left; width: 100%; }
+.plat-wall figcaption b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+.plat-wall figcaption span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 
-/* ad loop: light flow (matches prior pages' flowchart) */
-.ad-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: af; }
-.af-step { position: relative; text-align: center; padding: 0 16px; counter-increment: af; }
-.af-step:not(:last-child)::after { content: ''; position: absolute; top: 33px; left: calc(50% + 44px);
-  right: calc(-50% + 44px); height: 2px; background: linear-gradient(90deg, rgba(13,58,205,.35), rgba(13,58,205,.12)); }
-.af-step:not(:last-child)::before { content: ''; position: absolute; top: 29px; right: calc(-50% + 40px);
-  width: 8px; height: 8px; border-top: 2px solid rgba(13,58,205,.45); border-right: 2px solid rgba(13,58,205,.45);
-  transform: rotate(45deg); z-index: 1; }
-.af-ico { position: relative; width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%;
-  background: linear-gradient(140deg, var(--blue) 0%, #5B85F5 100%); box-shadow: 0 12px 26px rgba(13,58,205,.30);
-  display: flex; align-items: center; justify-content: center; }
-.af-ico img { width: 30px; height: 30px; filter: brightness(0) invert(1); }
-.af-ico::after { content: '0' counter(af); position: absolute; top: -6px; right: -6px; width: 24px; height: 24px;
-  border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--blue);
-  font: 700 12px/24px var(--font-latin), sans-serif; box-shadow: var(--shadow-sm); }
-.af-step h3 { font-size: 17px; margin-bottom: 6px; color: var(--ink); }
-.af-step p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6; }
-.ad-loopback { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 40px;
-  color: var(--blue); font-size: 14.5px; font-weight: 600; }
-.ad-loopback svg { width: 26px; height: 26px; }
-.loop-band-unused {
-  background: var(--blue-ink); border-radius: 20px; padding: 48px 44px 38px;
-  position: relative; overflow: hidden;
+/* ==========================================================================
+   5. Global Warehouse Map + Minimal Location Cards
+   ========================================================================== */
+.wh-map-stage {
+  position: relative;
+  background: linear-gradient(155deg, #07102E 0%, #0C1B4D 60%, #09153C 100%);
+  border-radius: 22px;
+  padding: 28px 24px 22px;
+  overflow: hidden;
+  border: 1px solid rgba(110,163,255,.18);
+  box-shadow: 0 24px 60px rgba(7, 16, 46, .16);
 }
-.loop-band::after {
-  content: ''; position: absolute; right: -100px; bottom: -140px; width: 340px; height: 340px;
-  border-radius: 50%; background: rgba(255,255,255,.05); pointer-events: none;
+.wh-map-stage::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(165, 196, 255, .14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: .55;
 }
-.loop-steps { display: flex; align-items: stretch; position: relative; z-index: 1; }
-.loop-step { flex: 1; position: relative; padding-right: 34px; }
-.loop-step:last-child { padding-right: 0; }
-.loop-num {
+.wh-map-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.wh-land { fill: #1A2F6E; stroke: rgba(145, 182, 255, .32); stroke-width: 1; }
+.wh-arc { fill: none; stroke: url(#arcGrad); stroke-width: 1.8; stroke-dasharray: 5 5; opacity: .72; }
+.wh-pin { cursor: pointer; }
+.wh-pin .pin-pulse {
+  fill: rgba(79, 141, 255, .36); transform-box: fill-box; transform-origin: center;
+  animation: whPulse 2.8s ease-out infinite;
+}
+.wh-pin .pin-core { fill: #4F8DFF; stroke: #FFFFFF; stroke-width: 2.2; transition: r .2s, fill .2s; }
+.wh-pin.active .pin-core, .wh-pin:hover .pin-core { fill: #7BB0FF; }
+@keyframes whPulse {
+  0% { transform: scale(1); opacity: .75; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.wh-leader { stroke: rgba(190, 214, 255, .55); stroke-width: 1.2; fill: none; }
+.wh-tag-bg {
+  fill: rgba(8, 20, 58, .88); stroke: rgba(130, 175, 255, .42); stroke-width: 1.1;
+  transition: fill .2s, stroke .2s;
+}
+.wh-pin.active .wh-tag-bg, .wh-pin:hover .wh-tag-bg { fill: #1644DB; stroke: #A7C7FF; }
+.wh-tag-title { fill: #FFFFFF; font-size: 13px; font-weight: 700; font-family: var(--font-latin), sans-serif; }
+.wh-tag-sub { fill: #B9D0FF; font-size: 10.5px; font-weight: 500; font-family: var(--font-latin), sans-serif; }
+.wh-pin.active .wh-tag-sub, .wh-pin:hover .wh-tag-sub { fill: #E6EEFF; }
+.wh-origin-dot { fill: #FBBF24; stroke: #FFF; stroke-width: 1.6; }
+.wh-origin-label { fill: rgba(253, 230, 138, .92); font-size: 11px; font-weight: 600; font-family: var(--font-latin), sans-serif; }
+
+.wh-cards {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  margin-top: 18px;
+}
+.wh-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 15px 16px; box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform .22s var(--ease-out), box-shadow .22s, border-color .22s, background-color .22s;
+}
+.wh-card:hover,
+.wh-card.active {
+  transform: translateY(-3px); box-shadow: var(--shadow-md);
+  border-color: var(--blue); background: #F6F9FF;
+}
+.wh-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+.wh-card h3 { font-size: 15px; margin: 0; color: var(--ink); }
+.wh-code {
+  font-family: var(--font-latin), sans-serif; font-size: 11px; font-weight: 700;
+  color: var(--blue); background: var(--blue-tint); padding: 2px 8px; border-radius: 999px;
+}
+.wh-card span.wh-hub { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+/* ==========================================================================
+   6. Optimization Logic — 4 Editorial Image-Text Cards
+   ========================================================================== */
+.opt-visual-grid {
+  list-style: none; margin: 0; padding: 0; counter-reset: ovg;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.ovg-card {
+  counter-increment: ovg;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  transition: transform .26s var(--ease-out), box-shadow .28s, border-color .25s;
+}
+.ovg-card:hover {
+  transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(13,58,205,.24);
+}
+.ovg-media {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: #E8EEF8; border-bottom: 1px solid var(--line);
+}
+.ovg-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s var(--ease-out);
+}
+.ovg-card:hover .ovg-media img { transform: scale(1.04); }
+.ovg-num {
+  position: absolute; top: 12px; left: 12px;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgba(143, 168, 240, .55); background: rgba(143, 168, 240, .14);
-  font-family: var(--font-latin), sans-serif; font-weight: 700;
-  font-size: 13px; color: #ADC2F7; margin-bottom: 12px;
+  width: 32px; height: 32px; border-radius: 9px;
+  background: rgba(5, 10, 31, .72); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff; font-family: var(--font-latin), sans-serif; font-weight: 700; font-size: 13px;
 }
-.loop-step h3 { color: #fff; font-size: 18px; margin-bottom: 6px; }
-.loop-step p { color: rgba(255,255,255,.66); font-size: 14px; margin: 0; }
-.loop-step:not(:last-child)::after {
-  content: ''; position: absolute; right: 14px; top: 4px; width: 9px; height: 9px;
-  border-top: 2px solid rgba(255,255,255,.4); border-right: 2px solid rgba(255,255,255,.4);
-  transform: rotate(45deg);
-}
-.loop-note {
-  position: relative; z-index: 1; margin-top: 34px; padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,.14);
-  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
-}
-.loop-note p { color: rgba(255,255,255,.78); font-size: 15px; margin: 0; }
-.loop-note strong { color: #fff; font-size: 16px; white-space: nowrap; }
+.ovg-body { padding: 18px 20px 20px; }
+.ovg-body h3 { font-size: 17px; color: var(--ink); margin: 0 0 6px; line-height: 1.3; }
+.ovg-body p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.45; }
 
-/* timeline: 3 columns on this page */
-.timeline.tl-3 { grid-template-columns: repeat(3, 1fr); counter-reset: tl3; }
-.timeline.tl-3 .tl-step { counter-increment: tl3; padding-top: 4px; }
-.timeline.tl-3 .tl-step::before { display: none; }
-.timeline.tl-3 .tl-step::after { top: 29px; left: 72px; }
-.timeline.tl-3 .tl-ico { position: relative; width: 58px; height: 58px; border-radius: 50%; margin-bottom: 18px;
-  background: linear-gradient(140deg, var(--blue) 0%, #5B85F5 100%); box-shadow: 0 12px 26px rgba(13,58,205,.28);
-  display: flex; align-items: center; justify-content: center; }
-.timeline.tl-3 .tl-ico img { width: 28px; height: 28px; filter: brightness(0) invert(1); }
-.timeline.tl-3 .tl-ico::after { content: '0' counter(tl3); position: absolute; top: -5px; right: -5px;
-  width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--blue);
-  font: 700 11px/22px var(--font-latin), sans-serif; box-shadow: var(--shadow-sm); }
+.cta-band-op { background: linear-gradient(125deg, #061036 0%, #0D3ACD 68%, #1A4EE8 100%); }
 
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .hero-op-v2 { min-height: 0; padding: calc(var(--nav-h) + 30px) 0 48px; }
+  .hero-op-wrap { grid-template-columns: 1fr; gap: 36px; }
+  .onboard-flow { grid-template-columns: repeat(3, 1fr); }
+  .ob-step::after { display: none; }
+  .wh-cards { grid-template-columns: repeat(3, 1fr); }
+  .opt-visual-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 1024px) {
-  .ops-results { grid-template-columns: 1fr 1fr; }
-  .ops-results .ops-card { grid-column: auto; }
-  .timeline.tl-3 { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 900px) {
-  .loop-steps { flex-direction: column; gap: 26px; }
-  .loop-step { padding-right: 0; }
-  .loop-step:not(:last-child)::after {
-    right: auto; left: 2px; top: auto; bottom: -18px; transform: rotate(135deg);
-  }
-  .loop-band { padding: 36px 26px 30px; }
+  .coop-split { grid-template-columns: 1fr; }
+  .plat-wall { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  /* chart drops into the flow between the copy and the CTAs; hero height is unchanged */
-  .hero-op { min-height: 82vh; }
-  .op-hero-viz { position: static; transform: none; width: 100%; height: 132px; opacity: .85; margin: 16px 0 4px; }
-  .op-hero-viz svg { position: static; width: 100%; height: 100%; }
-  .hero-op .hero-sub { margin-bottom: 0; }
-  .op-hero-plats { margin-top: 22px; }
-  .ops-results { grid-template-columns: 1fr; }
-  .plat-wall { grid-template-columns: 1fr 1fr; }
-  .timeline.tl-3 { grid-template-columns: 1fr; }
-  .ad-flow { grid-template-columns: 1fr 1fr; gap: 24px 10px; }
-  .ad-flow .af-step:last-child { grid-column: 1 / -1; }   /* 5th step: centre it instead of a lone orphan */
-  .af-step::after, .af-step::before { display: none; }
-  .af-step { padding: 0 6px; }
-  .build-plat img { max-width: 100%; }
+  .hero-op-v2 { padding: calc(var(--nav-h) + 22px) 0 38px; }
+  .hero-op-wrap { padding: 0 20px; gap: 28px; }
+  .hero-op-v2 h1 { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.2; margin-bottom: 14px; }
+  .hero-op-v2 .hero-sub { font-size: 14.5px; line-height: 1.62; margin-bottom: 22px; max-width: none; }
+  .hero-op-v2 .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-op-v2 .hero-ctas .btn { padding: 12px 8px; font-size: 13px; justify-content: center; width: 100%; }
+  .hero-pillars { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; padding-top: 18px; }
+  .hero-pillar .v { font-size: 17px; }
+  .hero-pillar .l { font-size: 11px; line-height: 1.35; }
+
+  .hero-logo-mosaic { gap: 10px; }
+  .tile-amz, .tile-tt { height: 96px; border-radius: 16px; padding: 10px 16px; transform: none; }
+  .tile-amz img { height: 56px; }
+  .tile-tt img { height: 54px; }
+  .tile-rak { height: 74px; border-radius: 13px; padding: 8px 12px; transform: none; }
+  .tile-rak img { height: 38px; }
+  .tile-shp { height: 78px; border-radius: 13px; padding: 8px 10px; transform: none; }
+  .tile-shp img { height: 50px; }
+  .tile-tem, .tile-cp { height: 64px; border-radius: 12px; padding: 8px 12px; transform: none; }
+  .tile-tem img, .tile-cp img { height: 34px; }
+
+  .onboard-flow { grid-template-columns: 1fr; gap: 12px; }
+  .ob-step { padding: 16px 18px; }
+  .ob-head { margin-bottom: 10px; }
+  .ob-ico { width: 40px; height: 40px; }
+  .ob-ico img { width: 18px; height: 18px; }
+  .coop-box { padding: 18px; }
+  .coop-list { grid-template-columns: 1fr; gap: 8px; }
+
+  .plat-wall { grid-template-columns: 1fr; gap: 14px; }
+  .plat-wall figure { padding: 18px; gap: 10px; }
+  .plat-card-head { height: 52px; }
+  .plat-wall img { height: 46px; max-width: 150px; }
+  .plat-wall img.logo-shopee { height: 58px; max-width: 165px; }
+
+  .wh-map-stage { padding: 14px 10px 12px; border-radius: 16px; }
+  .wh-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .wh-card:last-child { grid-column: 1 / -1; }
+  .wh-card { padding: 13px 14px; }
+
+  .opt-visual-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ovg-body { padding: 16px 18px 18px; }
+
+  .cta-inner { padding: 56px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wh-pin .pin-pulse { animation: none !important; }
 }
 </style>
 <script type="application/ld+json">
@@ -303,197 +548,28 @@
       "@type": "Organization",
       "@id": "https://madspace-global.com/#organization",
       "name": "MadSpace",
-      "legalName": "Beijing MadSpace Innovation Technology Co., Ltd.",
       "alternateName": [
         "迈思创新",
         "邁思創新",
-        "MadSpace（迈思创新）",
-        "MadSpace (迈思创新)"
+        "MadSpace（迈思创新）"
       ],
-      "location": [
-        {
-          "@type": "Place",
-          "name": "Shenzhen"
-        },
-        {
-          "@type": "Place",
-          "name": "Beijing"
-        },
-        {
-          "@type": "Place",
-          "name": "Los Angeles"
-        },
-        {
-          "@type": "Place",
-          "name": "Taipei"
-        },
-        {
-          "@type": "Place",
-          "name": "Tokyo"
-        }
-      ],
-      "subOrganization": {
-        "@type": "Organization",
-        "name": "株式会社ＭａｄＳｐａｃｅイノベーション",
-        "address": {
-          "@id": "https://madspace-global.com/#tokyo"
-        },
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": 16
-        },
-        "description": "The Tokyo team includes eight Japanese staff members."
-      },
       "url": "https://madspace-global.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://madspace-global.com/assets/img/brand/icon-512.png",
-        "width": 512,
-        "height": 512
-      },
       "email": "w@mad-space.com",
-      "telephone": "+86 186-0107-7190",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "email": "w@mad-space.com",
-        "telephone": "+86 186-0107-7190",
-        "availableLanguage": [
-          "Chinese",
-          "English",
-          "Japanese"
-        ]
-      },
-      "areaServed": [
-        "United States",
-        "Europe",
-        "Japan",
-        "South Korea",
-        "Taiwan"
-      ],
-      "knowsAbout": [
-        "Crowdfunding",
-        "Public relations",
-        "Influencer marketing",
-        "E-commerce operations"
-      ],
-      "address": [
-        {
-          "@type": "PostalAddress",
-          "addressLocality": "Shenzhen",
-          "streetAddress": "Beike Building, 59 Gaoxin South 9th Road, Nanshan District",
-          "addressCountry": "CN"
-        },
-        {
-          "@type": "PostalAddress",
-          "addressLocality": "Beijing",
-          "streetAddress": "Room 501B, Lianmei Building, Chaoyang District",
-          "addressCountry": "CN"
-        },
-        {
-          "@type": "PostalAddress",
-          "addressLocality": "Rolling Hills",
-          "addressRegion": "CA",
-          "postalCode": "90274",
-          "streetAddress": "609 Deep Valley Dr. Suite 200",
-          "addressCountry": "US"
-        },
-        {
-          "@type": "PostalAddress",
-          "addressLocality": "New Taipei City",
-          "postalCode": "235",
-          "streetAddress": "5F-2, No. 15, Aly. 11, Ln. 327, Sec. 2, Zhongshan Rd., Zhonghe Dist.",
-          "addressCountry": "TW"
-        },
-        {
-          "@type": "PostalAddress",
-          "@id": "https://madspace-global.com/#tokyo",
-          "addressLocality": "Tokyo",
-          "addressCountry": "JP"
-        }
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://madspace-global.com/#website",
-      "url": "https://madspace-global.com/",
-      "name": "MadSpace",
-      "alternateName": [
-        "迈思创新",
-        "邁思創新"
-      ],
-      "publisher": {
-        "@id": "https://madspace-global.com/#organization"
-      },
-      "inLanguage": [
-        "zh-CN",
-        "zh-TW",
-        "en",
-        "ja"
-      ]
-    },
-    {
-      "@type": "ImageObject",
-      "@id": "https://madspace-global.com/#primaryimage",
-      "url": "https://madspace-global.com/assets/img/bg/hero-poster.jpg",
-      "width": 1920,
-      "height": 960
+      "telephone": "+86 186-0107-7190"
     },
     {
       "@type": "WebPage",
       "@id": "https://madspace-global.com/en/operation#webpage",
       "url": "https://madspace-global.com/en/operation",
-      "name": "E-commerce & Marketplace Operations | MadSpace (迈思创新)",
-      "description": "MadSpace (迈思创新) runs Shopify stores, paid campaigns and marketplace operations across Amazon, Rakuten and major e-commerce platforms in Taiwan.",
+      "name": "Marketplace Operations | MadSpace",
       "inLanguage": "en",
-      "dateModified": "2026-12-16",
-      "isPartOf": {
-        "@id": "https://madspace-global.com/#website"
-      },
-      "about": {
-        "@id": "https://madspace-global.com/#organization"
-      },
-      "publisher": {
-        "@id": "https://madspace-global.com/#organization"
-      },
-      "primaryImageOfPage": {
-        "@id": "https://madspace-global.com/#primaryimage"
-      },
-      "breadcrumb": {
-        "@id": "https://madspace-global.com/en/operation#breadcrumb"
-      },
-      "mainEntity": [
-        {
-          "@id": "https://madspace-global.com/en/operation#service"
-        },
-        {
-          "@id": "https://madspace-global.com/en/operation#faq"
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://madspace-global.com/en/operation#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://madspace-global.com/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "E-commerce and Marketplace Operations",
-          "item": "https://madspace-global.com/en/operation"
-        }
-      ]
+      "dateModified": "2026-12-22"
     },
     {
       "@type": "Service",
       "@id": "https://madspace-global.com/en/operation#service",
-      "name": "E-commerce and Marketplace Operations",
-      "description": "MadSpace (迈思创新) runs Shopify stores, paid campaigns and marketplace operations across Amazon, Rakuten and major e-commerce platforms in Taiwan.",
+      "name": "Global Marketplace Operations",
+      "description": "End-to-end 0-to-1 store launch, localized listings, sponsored advertising, and local warehouse fulfillment across Amazon, Rakuten, TikTok Shop, Shopee, Temu, and Coupang.",
       "provider": {
         "@id": "https://madspace-global.com/#organization"
       },
@@ -512,34 +588,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What can MadSpace manage?",
+          "name": "What does marketplace operations cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Work may include Shopify store setup and improvements, localized product pages and content, paid media, competitor reviews, promotion planning and day-to-day marketplace operations."
+            "text": "SKU pricing, store setup and Brand Registry, localized visuals and listings, freight and warehouse inbound, paid ads, peak promos, and customer support."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you continue selling after a crowdfunding campaign?",
+          "name": "How long does a 0–1 marketplace launch take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We can move campaign traffic and customer interest into a brand store or marketplace, then continue local sales and marketing."
+            "text": "Typically 4–6 weeks. Crowdfunding brands can prepare in parallel for an immediate post-campaign rollout."
           }
         },
         {
           "@type": "Question",
-          "name": "Which e-commerce channels do you support?",
+          "name": "Which marketplaces and warehouse regions are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Current services cover Shopify, Amazon, Rakuten in Japan, and Taiwan platforms including momo, PChome and Shopee."
+            "text": "Amazon, Rakuten, TikTok Shop, Shopee, Temu, and Coupang—backed by local warehouses in the US, Europe, Japan, South Korea, and Taiwan."
           }
         },
         {
           "@type": "Question",
-          "name": "What do you need for an initial review?",
+          "name": "Can we launch without a local entity or overseas team?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Share the brand and products, current sales channels, target markets and any performance data you can provide. The team will reply within 24 hours to discuss the right operating model."
+            "text": "Yes. Our local teams and warehouses in the US, Japan, and Taiwan support compliant onboarding and local fulfillment."
           }
         }
       ]
@@ -547,19 +623,19 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../css/responsive.css?v=20261023-review1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="nav" aria-label="Main navigation">
+<!-- ============ HEADER ============ -->
+<header class="nav" aria-label="Primary navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="./" aria-label="MadSpace home">
+    <a class="nav-logo" href="./" aria-label="MadSpace Home">
       <img src="../assets/img/brand/logo-horizontal.png" alt="MadSpace" width="120" height="60">
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="./">Home</a></li>
-      <li><a href="crowdfunding">Crowdfunding</a></li>
+      <li><a href="crowdfunding">Overseas Crowdfunding</a></li>
       <li><a href="pr">PR &amp; Media</a></li>
       <li class="nav-item-has-menu" data-nav-dropdown>
         <button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
@@ -591,302 +667,395 @@
 
 <main id="main">
 
-  <!-- ============ HERO：深色店铺墙 ============ -->
-  <section class="hero hero-op">
-    <div class="wrap hero-inner">
-      <h1 class="reveal">DTC &amp; Marketplace<br><em>Operations</em></h1>
-      <p class="hero-sub reveal" style="--i:1">Carry crowdfunding momentum into ongoing growth. We deliver store development, paid media and promotion planning through one team, so sales can continue through DTC stores and major marketplaces.</p>
-      <div class="op-hero-viz" aria-hidden="true"><svg viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8DFF"/><stop offset="1" stop-color="#0D3ACD"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8DFF" stop-opacity=".16"/><stop offset="1" stop-color="#4F8DFF" stop-opacity="0"/></linearGradient></defs><g stroke="#D6E0F5" stroke-width="1"><line x1="60" y1="360" x2="620" y2="360"/><line x1="60" y1="280" x2="620" y2="280"/><line x1="60" y1="200" x2="620" y2="200"/><line x1="60" y1="120" x2="620" y2="120"/></g><g><rect x="80" y="288" width="46" height="72" rx="6" fill="url(#bar)"/><rect x="150" y="256" width="46" height="104" rx="6" fill="url(#bar)"/><rect x="220" y="268" width="46" height="92" rx="6" fill="url(#bar)"/><rect x="290" y="210" width="46" height="150" rx="6" fill="url(#bar)"/><rect x="360" y="178" width="46" height="182" rx="6" fill="url(#bar)"/><rect x="430" y="136" width="46" height="224" rx="6" fill="url(#bar)"/><rect x="500" y="74" width="46" height="286" rx="6" fill="url(#bar)"/></g><path d="M103 360 L103 288 L173 256 L243 268 L313 210 L383 178 L453 136 L523 74 L523 360 Z" fill="url(#area)"/><path d="M103 288 L173 256 L243 268 L313 210 L383 178 L453 136 L523 74" stroke="#0D3ACD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="523" cy="74" r="7" fill="#fff" stroke="#0D3ACD" stroke-width="3"/></svg></div>
-      <div class="hero-ctas reveal" style="--i:2">
-        <a class="btn btn-primary" href="contact">Get a Free Project Assessment <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="cases">View Success Stories</a>
+  <!-- ============ HERO ============ -->
+  <section class="hero-op-v2">
+    <div class="hero-op-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-op-wrap">
+      <div class="hero-op-copy">
+        <h1 class="reveal">Scale Global Marketplaces,<br><em>Turn Hits into Sales</em></h1>
+        <p class="hero-sub reveal" style="--i:1">End-to-end 0–1 launch, marketplace ads, and local warehouse fulfillment across six leading channels.</p>
+
+        <div class="hero-ctas reveal" style="--i:2">
+          <a class="btn btn-hero-glow" href="contact">Book a Marketplace Audit <span class="arr">→</span></a>
+          <a class="btn btn-hero-glass" href="#ops-onboarding">Launch Roadmap</a>
+        </div>
+
+        <div class="hero-pillars reveal" style="--i:3">
+          <div class="hero-pillar">
+            <span class="v">6 Platforms</span>
+            <span class="l">US · EU · JP · KR · TW</span>
+          </div>
+          <div class="hero-pillar">
+            <span class="v">5 Warehouses</span>
+            <span class="l">Local Fulfillment</span>
+          </div>
+          <div class="hero-pillar">
+            <span class="v">4–6 Weeks</span>
+            <span class="l">0–1 Launch</span>
+          </div>
+        </div>
       </div>
-      <div class="op-hero-plats reveal" style="--i:3">
-        <span>Built on</span>
-        <img src="../assets/img/platform/shopify-color.png?v=2" alt="Shopify">
-        <img src="../assets/img/platform/wordpress.png" alt="WordPress">
-        <img src="../assets/img/platform/wix.png" alt="Wix">
-        <img src="../assets/img/platform/webflow.png" alt="Webflow">
+
+      <div class="hero-logo-mosaic reveal" style="--i:2" aria-label="Supported global e-commerce marketplaces">
+        <div class="hero-logo-tile tile-amz"><img src="../assets/img/platform/amazon.png" alt="Amazon"></div>
+        <div class="hero-logo-tile tile-rak"><img src="../assets/img/platform/rakuten-color.png" alt="Rakuten Japan"></div>
+        <div class="hero-logo-tile tile-shp"><img src="../assets/img/platform/shopee-new.png" alt="Shopee"></div>
+        <div class="hero-logo-tile tile-tt"><img src="../assets/img/platform/tiktok.png" alt="TikTok Shop"></div>
+        <div class="hero-logo-tile tile-tem"><img src="../assets/img/platform/temu.png" alt="Temu"></div>
+        <div class="hero-logo-tile tile-cp"><img src="../assets/img/platform/coupang.png" alt="Coupang"></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ RESULTS ============ -->
-  <section class="section">
+  <!-- ============ 0–1 ONBOARDING FLOW ============ -->
+  <section class="section" id="ops-onboarding">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Real Store Results</h2>
-        <p>Every figure below comes from a store managed by MadSpace.</p>
+        <h2>0–1 Launch Roadmap</h2>
       </div>
-      <div class="ops-results">
-        <article class="ops-card ops-span2 reveal" style="--i:0">
-          <img class="ops-logo" src="../assets/img/partners/feiyutech.webp" alt="FeiyuTech" loading="lazy">
-          <span class="ops-scope">Full DTC store optimization</span>
-          <div class="ops-nums">
-            <div><span class="num">+80%</span><small>Sales, 2 months after optimization</small></div>
-            <div><span class="num">+300%</span><small>Page conversion rate</small></div>
+
+      <div class="onboard-flow">
+        <article class="ob-step reveal" style="--i:0">
+          <div class="ob-head">
+            <span class="ob-ico"><img src="../assets/img/icons/market-research.svg" alt="" loading="lazy"></span>
+            <span class="ob-time">Week 1</span>
           </div>
+          <h3>Selection &amp; Pricing</h3>
+          <p>Category audit · Margin model</p>
         </article>
-        <article class="ops-card ops-span2 reveal" style="--i:1">
-          <img class="ops-logo" src="../assets/img/partners/petsnowy.webp" alt="PetSnowy" loading="lazy">
-          <span class="ops-scope">New DTC store launch</span>
-          <div class="ops-nums">
-            <div><span class="num">$300,000</span><small>Avg. monthly sales</small></div>
-            <div><span class="num">5.42</span><small>ROAS</small></div>
+
+        <article class="ob-step reveal" style="--i:1">
+          <div class="ob-head">
+            <span class="ob-ico"><img src="../assets/img/icons/brand-strategy.svg" alt="" loading="lazy"></span>
+            <span class="ob-time">Weeks 2–3</span>
           </div>
+          <h3>Store &amp; Brand Setup</h3>
+          <p>Entity setup · Brand Registry</p>
         </article>
-        <article class="ops-card ops-span2 reveal" style="--i:2">
-          <img class="ops-logo" src="../assets/img/partners/pinturalife-word.png" alt="Pintura" loading="lazy">
-          <span class="ops-scope">New DTC store launch</span>
-          <div class="ops-nums">
-            <div><span class="num">$100,000</span><small>Avg. monthly sales</small></div>
-            <div><span class="num">4.3</span><small>ROAS</small></div>
+
+        <article class="ob-step reveal" style="--i:2">
+          <div class="ob-head">
+            <span class="ob-ico"><img src="../assets/img/icons/page-design.svg" alt="" loading="lazy"></span>
+            <span class="ob-time">Weeks 3–4</span>
           </div>
+          <h3>Visuals &amp; Listings</h3>
+          <p>A+ content · Local SEO</p>
         </article>
-        <article class="ops-card ops-span3 reveal" style="--i:0">
-          <img class="ops-logo" src="../assets/img/partners/feiyutech.webp" alt="FeiyuTech" loading="lazy">
-          <span class="ops-scope">Amazon Japan</span>
-          <div class="ops-nums">
-            <div><span class="num">$154,000</span><small>Avg. monthly sales</small></div>
-            <div><span class="num">3.6+</span><small>ROAS</small></div>
+
+        <article class="ob-step reveal" style="--i:3">
+          <div class="ob-head">
+            <span class="ob-ico"><img class="ico-tint" src="../assets/img/icons/ui/bag.svg" alt="" loading="lazy"></span>
+            <span class="ob-time">Weeks 4–5</span>
           </div>
+          <h3>Stock &amp; Inbound</h3>
+          <p>Freight inbound · Fulfillment QA</p>
         </article>
-        <article class="ops-card ops-span3 reveal" style="--i:1">
-          <img class="ops-logo" src="../assets/img/platform/rakuten-color.png" alt="Rakuten Japan" loading="lazy">
-          <span class="ops-scope">Managed marketplace store</span>
-          <div class="ops-nums">
-            <div><span class="num">$200,000</span><small>Avg. monthly sales</small></div>
+
+        <article class="ob-step reveal" style="--i:4">
+          <div class="ob-head">
+            <span class="ob-ico"><img src="../assets/img/icons/ads.svg" alt="" loading="lazy"></span>
+            <span class="ob-time">Week 6+</span>
           </div>
+          <h3>Ads &amp; Growth Ops</h3>
+          <p>Sponsored ads · Peak promos</p>
         </article>
+      </div>
+
+      <div class="coop-split reveal" style="--i:2">
+        <div class="coop-box">
+          <span class="coop-tag">Brand Provides</span>
+          <ul class="coop-list">
+            <li>Product samples &amp; specs</li>
+            <li>Entity, trademark &amp; compliance</li>
+            <li>Supply pricing &amp; lead times</li>
+          </ul>
+        </div>
+        <div class="coop-box coop-ms">
+          <span class="coop-tag">MadSpace Delivers</span>
+          <ul class="coop-list">
+            <li>Store registration &amp; Brand Registry</li>
+            <li>Localized listings &amp; A+ visuals</li>
+            <li>FBA &amp; local warehouse inbound</li>
+            <li>Tiered marketplace ad management</li>
+            <li>Peak campaign &amp; rank execution</li>
+            <li>Local CS, risk control &amp; reporting</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ DTC SITE BUILDING (grid-2) ============ -->
-  <section class="section section-tint">
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="reveal-l">
-          <h2>DTC Store Building &amp; Operations</h2>
-          <p>We build and operate stores on Shopify, WordPress, Wix and Webflow. Each project starts with the work that matters most to the current stage of the business.</p>
-          <div class="site-feats">
-            <div class="site-feat reveal" style="--i:0">
-              <h3>High-converting design with photography and 3D renders</h3>
-              <p>We combine product photography and 3D renders to match overseas visual preferences, build trust and improve conversion rates.</p>
-            </div>
-            <div class="site-feat reveal" style="--i:1">
-              <h3>Centralized order management</h3>
-              <p>Manage orders in one back office, with shipping and after-sales status easy to check.</p>
-            </div>
-            <div class="site-feat reveal" style="--i:2">
-              <h3>Inventory and sales reporting</h3>
-              <p>Inventory changes and sales data stay in sync in real time, supporting promotion and restocking decisions.</p>
-            </div>
-          </div>
-        </div>
-        <div class="build-plat reveal-r">
-          <figure><img src="../assets/img/platform/shopify-color.png?v=2" alt="Shopify"><figcaption>Shopify</figcaption></figure>
-          <figure><img src="../assets/img/platform/wordpress.png" alt="WordPress"><figcaption>WordPress</figcaption></figure>
-          <figure><img src="../assets/img/platform/wix.png" alt="Wix"><figcaption>Wix</figcaption></figure>
-          <figure><img src="../assets/img/platform/webflow.png" alt="Webflow"><figcaption>Webflow</figcaption></figure>
-        </div>
-      </div>
-      <h3 class="fn-title reveal">12 Essential Store Features from Launch</h3>
-      <div class="fn-grid">
-        <div class="fn-cell reveal" style="--i:0"><span class="ico"><img class="ico-tint" src="../assets/img/icons/ui/bag.svg" alt="" loading="lazy"></span><span class="fn-label">Online shopping</span></div>
-        <div class="fn-cell reveal" style="--i:1"><span class="ico"><img src="../assets/img/icons/page-design.svg" alt="" loading="lazy"></span><span class="fn-label">Product detail pages</span></div>
-        <div class="fn-cell reveal" style="--i:2"><span class="ico"><img src="../assets/img/icons/leads.svg" alt="" loading="lazy"></span><span class="fn-label">Email capture pop-ups</span></div>
-        <div class="fn-cell reveal" style="--i:3"><span class="ico"><img src="../assets/img/icons/ecommerce.svg" alt="" loading="lazy"></span><span class="fn-label">Discount codes</span></div>
-        <div class="fn-cell reveal" style="--i:4"><span class="ico"><img src="../assets/img/icons/affiliate.svg" alt="" loading="lazy"></span><span class="fn-label">Online payments</span></div>
-        <div class="fn-cell reveal" style="--i:5"><span class="ico"><img class="ico-tint" src="../assets/img/icons/ui/globe.svg" alt="" loading="lazy"></span><span class="fn-label">Multi-language &amp; multi-currency</span></div>
-        <div class="fn-cell reveal" style="--i:0"><span class="ico"><img src="../assets/img/icons/community.svg" alt="" loading="lazy"></span><span class="fn-label">Live chat</span></div>
-        <div class="fn-cell reveal" style="--i:1"><span class="ico"><img class="ico-tint" src="../assets/img/icons/ui/pipeline.svg" alt="" loading="lazy"></span><span class="fn-label">Instant product edits</span></div>
-        <div class="fn-cell reveal" style="--i:2"><span class="ico"><img class="ico-tint" src="../assets/img/icons/ui/broadcast.svg" alt="" loading="lazy"></span><span class="fn-label">Real-time inventory updates</span></div>
-        <div class="fn-cell reveal" style="--i:3"><span class="ico"><img class="ico-tint" src="../assets/img/icons/ui/target.svg" alt="" loading="lazy"></span><span class="fn-label">Ad tracking</span></div>
-        <div class="fn-cell reveal" style="--i:4"><span class="ico"><img src="../assets/img/icons/email.svg" alt="" loading="lazy"></span><span class="fn-label">Automated email marketing</span></div>
-        <div class="fn-cell reveal" style="--i:5"><span class="ico"><img src="../assets/img/icons/product-analysis.svg" alt="" loading="lazy"></span><span class="fn-label">User behavior tracking</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BUILD TIMELINE ============ -->
-  <section class="section">
+  <!-- ============ GLOBAL MARKETPLACE MATRIX ============ -->
+  <section class="section section-tint" id="ops-platforms">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Store Build Timeline</h2>
-        <p>Store development can run alongside the crowdfunding campaign, so campaign traffic has somewhere to go as soon as the campaign ends.</p>
+        <h2>Global Marketplace Matrix</h2>
       </div>
-      <div class="timeline tl-3">
-        <div class="tl-step reveal" style="--i:0">
-          <span class="tl-ico"><img src="../assets/img/icons/market-research.svg" alt="" loading="lazy"></span>
-          <h3>Pre-build</h3>
-          <span class="tl-days">14 days</span>
-          <p>We confirm requirements, review competitors and customers, then plan the site structure and design direction around the purchase journey.</p>
-        </div>
-        <div class="tl-step reveal" style="--i:1">
-          <span class="tl-ico"><img src="../assets/img/icons/page-design.svg" alt="" loading="lazy"></span>
-          <h3>Store build</h3>
-          <span class="tl-days">14 to 21 days</span>
-          <p>We produce the pages and copy, set up payments, logistics and marketing tools, then test the complete purchase flow.</p>
-        </div>
-        <div class="tl-step reveal" style="--i:2">
-          <span class="tl-ico"><img src="../assets/img/icons/product-analysis.svg" alt="" loading="lazy"></span>
-          <h3>Ongoing operations</h3>
-          <span class="tl-days">Starts in campaign weeks 2 to 4</span>
-          <p>The store is scheduled to go live within two weeks after the campaign closes. Paid media, email and promotion planning then carry growth forward.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MARKETPLACE OPERATIONS ============ -->
-  <section class="section section-tint">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Managed Marketplace Operations</h2>
-        <p>Established marketplaces bring built-in traffic and trust, with ERP and logistics systems that reduce the need for off-platform advertising. MadSpace assigns dedicated operators to each region, covering Amazon US and Japan, Rakuten Japan, three major marketplaces in Taiwan and AliExpress. Preparing listings while campaign momentum is still strong makes remarketing more effective.</p>
-      </div>
-      <div class="plat-wall reveal">
+      <div class="plat-wall">
         <figure class="reveal" style="--i:0">
-          <img src="../assets/img/platform/amazon.png" alt="Amazon" loading="lazy">
-          <figcaption><b>Amazon</b><span>US · Japan</span></figcaption>
+          <div class="plat-card-head">
+            <img src="../assets/img/platform/amazon.png" alt="Amazon" loading="lazy">
+            <span class="plat-badge">US · JP · EU</span>
+          </div>
+          <figcaption>
+            <b>Amazon</b>
+            <span>Brand Registry · A+ · FBA · Ads</span>
+          </figcaption>
         </figure>
+
         <figure class="reveal" style="--i:1">
-          <img src="../assets/img/platform/rakuten-color.png" alt="Rakuten" loading="lazy">
-          <figcaption><b>Rakuten</b><span>Store setup &amp; resale ops</span></figcaption>
+          <div class="plat-card-head">
+            <img src="../assets/img/platform/rakuten-color.png" alt="Rakuten Japan" loading="lazy">
+            <span class="plat-badge">Japan</span>
+          </div>
+          <figcaption>
+            <b>Rakuten Japan</b>
+            <span>Tokyo team · Storefront · Super Sale</span>
+          </figcaption>
         </figure>
+
         <figure class="reveal" style="--i:2">
-          <img src="../assets/img/platform/tiktok.png" alt="TikTok Shop" loading="lazy">
-          <figcaption><b>TikTok Shop</b><span>Content commerce</span></figcaption>
+          <div class="plat-card-head">
+            <img src="../assets/img/platform/tiktok.png" alt="TikTok Shop" loading="lazy">
+            <span class="plat-badge">US · SEA</span>
+          </div>
+          <figcaption>
+            <b>TikTok Shop</b>
+            <span>Shop ops · Short video · Creator ads</span>
+          </figcaption>
         </figure>
+
         <figure class="reveal" style="--i:0">
-          <img src="../assets/img/platform/shopee-new.png" alt="Shopee" loading="lazy">
-          <figcaption><b>Shopee</b><span>Taiwan, China</span></figcaption>
+          <div class="plat-card-head">
+            <img class="logo-shopee" src="../assets/img/platform/shopee-new.png" alt="Shopee" loading="lazy">
+            <span class="plat-badge">Taiwan · SEA</span>
+          </div>
+          <figcaption>
+            <b>Shopee</b>
+            <span>Taipei team · Campaigns · Local hubs</span>
+          </figcaption>
         </figure>
+
         <figure class="reveal" style="--i:1">
-          <img src="../assets/img/platform/temu.png" alt="Temu" loading="lazy">
-          <figcaption><b>Temu</b><span>Managed cross-border</span></figcaption>
+          <div class="plat-card-head">
+            <img src="../assets/img/platform/temu.png" alt="Temu" loading="lazy">
+            <span class="plat-badge">Full · Semi-Managed</span>
+          </div>
+          <figcaption>
+            <b>Temu</b>
+            <span>SKU pricing · US/EU local fulfillment</span>
+          </figcaption>
         </figure>
+
         <figure class="reveal" style="--i:2">
-          <img src="../assets/img/platform/coupang.png" alt="Coupang" loading="lazy">
-          <figcaption><b>Coupang</b><span>Korea</span></figcaption>
+          <div class="plat-card-head">
+            <img src="../assets/img/platform/coupang.png" alt="Coupang" loading="lazy">
+            <span class="plat-badge">South Korea</span>
+          </div>
+          <figcaption>
+            <b>Coupang</b>
+            <span>Korean listings · Rocket · Ads</span>
+          </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ AD LOOP ============ -->
-  <section class="section">
+  <!-- ============ GLOBAL WAREHOUSE NETWORK ============ -->
+  <section class="section" id="ops-warehouses">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Our Five-Step Paid Media Cycle</h2>
-        <p>Precise targeting and strict budget control keep every dollar focused on tested audiences and creative.</p>
+        <h2>MadSpace Global Warehouse Network</h2>
       </div>
-      <div class="ad-flow reveal">
-        <div class="af-step">
-          <span class="af-ico"><img src="../assets/img/icons/ui/target.svg" alt="" loading="lazy"></span>
-          <h3>Targeted Launch</h3><p>Use audience and creative tests to identify high-potential customers.</p>
-        </div>
-        <div class="af-step">
-          <span class="af-ico"><img src="../assets/img/icons/product-analysis.svg" alt="" loading="lazy"></span>
-          <h3>Review</h3><p>Compare each ad set using conversion and cost data.</p>
-        </div>
-        <div class="af-step">
-          <span class="af-ico"><img src="../assets/img/icons/ads.svg" alt="" loading="lazy"></span>
-          <h3>Scale</h3><p>Add budget to the combinations that outperform.</p>
-        </div>
-        <div class="af-step">
-          <span class="af-ico"><img src="../assets/img/icons/ui/pipeline.svg" alt="" loading="lazy"></span>
-          <h3>Optimize</h3><p>Feed advertising insights back into product pages and creative.</p>
-        </div>
-        <div class="af-step">
-          <span class="af-ico"><img src="../assets/img/icons/ui/broadcast.svg" alt="" loading="lazy"></span>
-          <h3>Scale Again</h3><p>Continue expanding from the improved starting point.</p>
-        </div>
+
+      <div class="wh-map-stage reveal">
+        <svg class="wh-map-svg" viewBox="0 0 1120 480" role="img" aria-label="MadSpace global warehouse map covering US, Europe, Japan, South Korea, and Taiwan">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#6EA3FF" stop-opacity="0.95"/>
+            </linearGradient>
+            <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4F8DFF" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#4F8DFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <path class="wh-land" d="M324.5,454.4L338.1,461.7L324.9,464.3L307.7,455.5L318.9,459.6L324.5,454.4Z M358.7,449.7L360.3,452.4L350.3,452.2L354.1,450.2L358.7,449.7Z M767.6,443.0L761.9,445.3L762.5,441.5L767.6,443.0Z M1002.6,416.7L1013.9,415.7L1012.7,423.5L1006.8,424.6L1002.6,416.7Z M1092.2,415.9L1096.1,417.3L1092.4,425.6L1087.3,426.9L1080.5,434.9L1072.1,433.5L1073.3,429.8L1092.2,415.9Z M1091.0,394.6L1104.1,405.8L1109.6,405.2L1099.3,418.4L1098.2,412.5L1094.8,411.2L1097.5,404.1L1091.0,394.6Z M1073.5,353.5L1068.3,351.9L1063.7,346.7L1066.9,347.9L1073.5,353.5Z M700.0,319.9L703.7,332.1L701.5,332.1L693.3,362.8L688.0,365.0L683.7,362.9L681.2,353.2L684.7,346.6L685.0,333.8L695.3,328.4L700.0,319.9Z M998.9,325.6L1004.7,329.7L1007.9,342.9L1015.7,347.7L1029.2,366.5L1028.5,385.0L1019.3,404.3L1007.6,409.6L1003.6,405.8L999.1,408.9L989.7,406.2L986.3,400.0L981.7,398.2L982.0,394.2L977.6,397.1L980.7,389.2L974.9,395.8L969.5,388.3L960.2,384.6L943.8,387.0L935.9,392.5L923.9,392.8L918.0,396.4L908.5,393.5L910.6,384.9L903.2,366.7L906.0,367.3L903.4,360.9L905.7,352.2L906.0,354.7L913.9,348.7L927.0,345.3L933.8,334.4L936.5,336.6L935.4,335.0L942.3,327.2L946.7,325.8L954.8,329.6L957.9,321.5L964.1,320.1L961.7,317.4L963.4,316.9L972.7,320.6L976.5,319.3L978.0,320.9L973.4,329.7L988.3,338.7L991.7,334.4L995.6,315.3L998.9,325.6Z M947.5,307.8L935.2,313.9L940.4,308.7L947.5,307.8Z M933.5,306.8L933.0,308.6L924.0,309.2L926.5,307.3L933.5,306.8Z M888.2,302.4L895.0,301.4L910.7,307.7L877.9,302.7L880.1,299.5L888.2,302.4Z M1025.6,298.1L1020.1,300.9L1014.0,299.0L1021.9,298.0L1024.2,293.7L1026.7,294.2L1025.6,298.1Z M957.4,290.2L958.6,292.7L949.3,291.2L950.0,289.3L957.4,290.2Z M1026.4,290.7L1028.3,295.7L1021.4,289.0L1026.4,290.7Z M969.1,283.7L970.0,289.1L973.2,291.1L982.3,285.5L1002.2,292.7L1011.9,300.1L1010.4,304.4L1021.5,315.1L1012.7,313.6L1002.7,305.2L996.0,310.9L984.9,306.8L980.1,307.8L983.4,304.2L981.1,297.8L967.6,291.6L965.4,293.6L962.3,289.3L967.7,287.2L957.6,283.0L963.5,281.1L969.1,283.7Z M940.9,275.2L936.0,279.1L924.9,279.1L927.2,284.6L934.9,281.9L929.1,286.2L934.3,297.6L931.4,297.4L932.9,294.7L929.0,295.1L927.4,288.6L925.2,289.6L925.6,298.3L922.3,297.8L922.7,291.5L920.4,289.2L924.4,278.0L927.1,275.5L940.9,275.2Z M951.8,276.1L950.0,278.7L949.9,282.9L947.7,276.5L949.4,272.7L951.8,276.1Z M879.4,299.3L869.1,293.9L846.0,261.7L853.0,262.4L873.1,279.5L871.8,282.2L880.3,290.1L879.4,299.3Z M915.8,269.1L921.1,276.9L917.3,277.3L912.1,293.2L893.3,289.6L889.7,281.4L891.5,273.2L896.3,273.7L896.9,270.9L902.1,269.6L913.9,256.9L921.7,261.9L915.8,269.1Z M941.4,247.4L945.0,256.0L943.9,259.0L942.7,255.6L941.3,257.3L941.4,261.3L937.6,259.4L935.7,253.8L930.4,256.0L935.3,251.0L941.6,250.0L941.4,247.4Z M801.4,259.3L797.2,257.4L798.0,247.2L803.2,254.9L801.4,259.3Z M937.2,242.6L933.8,249.9L931.8,247.6L937.2,242.6Z M923.3,244.8L915.3,252.1L922.7,242.1L923.3,244.8Z M941.7,239.5L942.6,243.2L940.2,242.3L939.5,246.2L937.8,238.1L941.7,239.5Z M928.5,218.4L931.4,218.5L932.2,223.1L929.8,232.3L936.8,234.1L937.2,238.2L926.3,233.8L927.4,231.6L924.5,230.1L923.9,225.5L928.5,218.4Z M311.6,214.6L322.6,214.6L327.8,218.0L320.3,218.6L318.0,221.4L308.3,218.9L315.0,217.8L311.6,214.6Z M893.7,217.8L888.3,218.4L888.2,215.5L895.1,213.2L893.7,217.8Z M53.8,215.0L50.2,216.5L50.5,212.5L53.8,215.0Z M283.6,202.8L296.0,205.1L309.2,212.5L297.9,213.9L300.0,212.0L294.8,208.1L285.1,204.6L275.0,207.1L283.6,202.8Z M929.0,195.8L926.6,206.9L924.6,201.6L929.0,195.8Z M970.6,166.4L969.3,169.5L963.4,170.2L965.2,166.7L970.6,166.4Z M653.7,161.3L648.6,165.0L646.3,163.2L648.5,162.3L653.7,161.3Z M593.3,152.8L592.0,158.2L583.5,154.9L584.0,153.2L593.3,152.8Z M573.3,142.9L574.8,149.7L572.1,150.6L570.0,143.8L573.3,142.9Z M993.6,149.7L988.4,163.1L978.8,164.9L974.3,168.7L972.0,164.9L959.1,167.3L962.3,169.7L960.2,175.4L956.6,175.5L957.4,172.5L954.1,169.2L964.2,162.1L973.9,161.8L977.3,155.9L979.4,157.5L985.8,152.9L987.3,145.1L992.0,142.4L993.6,149.7Z M1000.0,133.1L1004.5,132.4L1005.2,136.1L997.7,140.3L992.7,138.0L991.0,141.7L987.5,141.7L987.1,138.4L992.0,135.7L993.9,128.5L1000.0,133.1Z M348.4,116.7L342.7,115.7L339.8,114.1L345.1,114.7L348.4,116.7Z M152.9,118.7L146.1,117.6L137.6,111.1L145.8,112.7L152.9,118.7Z M368.7,108.4L364.3,114.3L374.8,116.2L373.8,118.6L376.0,118.1L377.4,121.9L376.1,124.8L372.5,124.3L372.3,121.2L368.7,124.1L366.0,121.6L356.4,121.7L362.5,111.3L368.7,108.4Z M122.7,102.4L126.8,100.0L125.9,103.8L128.6,106.5L122.7,102.4Z M994.6,99.7L1002.4,117.1L997.7,116.0L995.7,120.8L998.7,126.5L996.3,124.5L994.3,127.1L992.7,107.3L994.6,99.7Z M522.7,106.2L512.6,107.7L515.1,104.2L513.5,100.8L522.8,96.5L526.2,98.6L522.7,106.2Z M583.3,93.4L582.5,97.8L578.7,94.5L583.3,93.4Z M62.2,88.5L56.3,91.3L54.2,88.9L62.2,88.5Z M534.6,85.0L531.3,88.6L538.0,88.2L534.3,93.9L549.5,104.6L548.8,109.4L527.5,113.8L525.9,113.2L533.3,109.0L527.5,107.1L530.8,106.1L529.7,102.1L534.8,100.5L528.8,97.8L528.2,94.5L526.5,96.1L524.7,91.2L528.3,85.0L534.6,85.0Z M284.7,71.5L281.0,73.3L278.1,72.3L280.5,70.8L284.7,71.5Z M0.2,67.9L4.1,68.2L9.8,69.5L7.2,70.6L0.2,67.9Z M272.1,61.4L275.0,63.1L290.4,68.1L267.9,68.7L272.1,61.4Z M498.2,59.0L497.5,61.2L501.1,63.4L485.1,68.9L472.1,67.3L475.2,65.8L468.3,64.2L473.8,62.6L467.1,61.8L474.0,59.2L479.0,61.4L498.2,59.0Z M-10.2,58.6L-0.2,57.5L6.0,60.6L-2.4,62.4L-3.7,66.3L-20.8,62.6L-21.8,60.2L-25.6,60.9L-26.0,63.9L-26.0,50.7L-9.9,56.5L-10.2,58.6Z M241.2,50.2L239.2,51.4L228.0,49.2L233.0,46.8L241.2,50.2Z M-18.3,43.0L-26.0,44.5L-26.0,42.2L-18.3,43.0Z M257.3,48.9L257.3,52.3L261.6,49.7L267.5,56.5L273.1,51.3L273.3,47.6L282.4,48.4L286.7,50.0L284.5,53.4L286.8,55.2L280.2,59.2L272.5,58.7L267.6,64.6L249.1,73.7L244.2,84.0L248.9,84.5L251.8,90.2L283.6,96.6L284.0,102.8L291.0,109.7L295.2,105.2L291.3,98.2L301.7,92.0L295.4,84.4L299.2,81.0L296.7,72.8L310.3,72.3L323.7,76.9L324.7,83.9L329.9,86.4L339.6,79.4L349.7,90.5L348.4,92.6L362.6,98.3L367.5,102.8L367.8,106.6L354.0,112.9L333.8,112.9L318.9,124.3L338.1,116.3L340.9,117.9L337.9,120.1L339.9,126.2L349.3,127.4L352.5,123.7L354.7,127.3L337.1,135.2L334.6,132.1L340.1,129.4L331.5,129.9L320.2,136.9L322.5,141.5L310.7,143.8L316.3,143.8L309.9,144.4L306.9,150.5L304.9,148.6L306.4,152.2L303.6,156.2L302.3,149.8L302.4,153.3L300.4,152.8L304.3,161.7L286.5,175.4L290.6,190.5L289.5,196.1L285.3,193.9L277.8,179.9L261.7,179.1L261.6,182.5L258.6,183.1L246.9,181.1L238.2,185.8L235.7,188.9L234.1,205.3L239.1,215.7L245.1,219.6L252.6,217.7L256.6,215.8L258.2,210.1L268.4,208.3L262.5,227.1L279.9,229.1L278.7,243.0L286.2,250.7L292.1,247.9L300.8,251.2L306.9,243.0L316.9,238.5L318.8,239.6L316.3,241.9L317.1,249.7L318.0,243.4L322.6,239.5L328.1,244.8L338.6,246.4L348.1,244.3L346.5,246.8L363.1,260.0L373.2,260.8L381.6,265.9L385.9,274.1L384.6,280.1L390.2,280.7L390.3,284.0L392.7,281.8L401.9,285.0L402.9,288.8L417.5,289.4L431.4,297.0L434.2,304.3L432.9,309.8L421.7,323.3L419.8,339.3L414.5,352.8L393.2,362.6L389.3,375.2L373.7,394.2L366.1,395.7L359.1,392.6L364.3,402.5L356.5,408.6L346.7,408.9L345.4,416.2L337.9,416.4L338.3,419.7L343.2,421.3L337.7,424.4L336.5,429.6L331.0,431.3L330.1,433.8L336.2,436.9L335.1,439.9L325.2,448.5L328.3,453.9L319.8,455.7L319.2,458.8L306.8,453.6L304.7,441.7L309.4,435.9L304.5,434.9L308.6,426.5L312.2,427.6L313.8,420.7L308.7,423.5L312.2,410.4L311.1,403.4L317.9,387.6L321.9,345.5L317.8,337.6L303.4,328.6L291.5,303.8L286.8,300.3L286.3,295.6L291.5,288.7L287.7,287.3L287.8,283.4L299.8,267.1L296.5,252.2L292.2,250.2L287.9,255.9L272.8,246.9L267.0,235.7L255.2,233.6L244.2,226.0L238.3,227.9L216.3,219.1L210.0,213.6L208.3,204.2L188.7,183.7L185.7,176.3L180.6,174.2L180.9,179.6L197.5,202.8L195.6,204.0L188.8,197.7L188.4,193.4L179.7,187.7L182.5,184.9L172.6,170.1L162.1,164.9L150.1,145.9L151.7,128.6L149.2,119.7L154.2,120.2L155.9,123.4L155.1,117.0L140.5,110.9L139.2,106.0L135.1,104.5L119.5,86.7L78.2,77.5L63.6,83.3L67.0,76.2L56.3,82.6L58.6,84.2L55.6,86.6L42.3,93.8L22.2,99.1L44.6,88.5L46.7,84.1L31.1,84.9L31.4,81.7L25.2,81.1L18.0,75.5L22.9,70.0L34.9,68.0L32.5,65.8L34.9,64.6L21.6,65.7L11.7,61.6L23.2,58.6L32.0,60.1L15.9,52.7L48.2,42.7L111.8,50.9L138.3,45.6L145.8,49.0L150.0,46.7L150.5,49.2L159.4,47.9L183.4,52.6L178.9,54.2L199.3,55.9L202.7,54.3L199.5,52.8L201.5,51.7L207.9,51.2L222.8,55.1L232.3,54.6L234.8,52.0L239.7,53.1L239.7,56.2L245.7,50.3L238.6,46.9L238.8,43.3L242.6,40.9L254.3,46.6L251.5,48.2L257.3,48.9Z M182.5,36.9L180.9,38.4L196.0,37.4L201.5,41.7L203.1,40.4L200.8,37.0L206.7,37.0L213.3,43.9L223.9,48.6L218.7,48.9L219.7,51.4L185.2,52.1L172.5,47.4L188.1,46.0L170.7,45.4L169.0,44.2L176.4,42.9L165.9,42.1L170.8,38.2L182.5,36.9Z M213.1,35.9L210.4,38.1L205.4,35.7L210.7,35.1L213.1,35.9Z M302.3,36.9L292.4,38.1L288.0,36.2L296.9,35.1L302.3,36.9Z M270.0,36.7L272.5,38.8L283.4,34.8L288.9,38.2L288.4,40.4L297.6,38.1L309.4,42.8L315.3,42.1L332.0,49.9L326.2,51.5L348.2,57.7L341.7,63.9L328.7,59.7L339.3,69.2L338.2,71.6L326.3,68.0L334.6,74.1L307.1,64.9L298.0,66.4L295.3,65.3L297.4,62.8L309.9,62.3L313.2,54.8L294.1,46.7L275.1,47.3L259.4,43.2L260.9,36.8L272.3,34.6L270.0,36.7Z M222.5,36.1L235.7,34.7L233.6,37.3L238.4,38.7L237.8,41.7L229.5,42.7L219.5,38.9L226.0,38.2L222.5,36.1Z M999.0,36.6L994.2,36.6L987.2,36.0L994.2,34.4L999.0,36.6Z M257.5,34.4L241.9,40.4L240.0,35.8L244.8,33.5L257.5,34.4Z M162.6,42.6L154.3,44.2L145.3,41.0L151.6,35.0L148.5,33.0L178.3,35.7L166.5,38.9L162.6,42.6Z M1021.6,30.3L1018.0,31.7L1007.0,30.0L1007.8,29.0L1021.6,30.3Z M247.6,30.7L245.9,32.0L237.5,30.9L243.7,28.5L247.6,30.7Z M1003.7,28.7L1001.3,31.2L984.3,31.9L978.0,29.7L983.9,26.8L1003.7,28.7Z M219.3,26.2L234.6,26.4L233.2,30.6L219.5,28.7L219.3,26.2Z M194.1,25.9L209.3,29.0L188.7,32.6L183.5,31.5L190.0,30.1L171.3,29.9L178.6,25.7L198.7,29.0L194.1,25.9Z M726.4,44.8L714.2,44.7L707.2,40.5L720.4,30.3L737.9,26.5L762.3,25.5L729.4,32.9L719.7,39.4L726.4,44.8Z M244.2,23.6L261.7,28.6L287.2,28.2L291.3,30.9L259.8,32.2L236.5,24.8L244.2,23.6Z M176.1,21.8L173.2,25.5L155.0,26.9L166.9,22.3L176.1,21.8Z M874.7,21.7L905.7,27.8L890.7,33.3L934.4,37.4L934.6,34.8L946.4,35.4L960.0,44.6L963.1,41.1L987.2,42.3L984.9,39.2L989.1,37.8L1017.7,39.9L1028.7,44.4L1047.8,44.4L1054.0,49.1L1075.8,48.6L1081.3,51.6L1085.2,50.5L1082.7,48.4L1084.1,46.9L1100.8,47.6L1114.3,50.7L1114.3,63.9L1106.1,65.2L1111.9,72.8L1094.3,75.0L1083.7,80.9L1079.2,78.6L1062.2,80.9L1057.4,86.3L1061.1,88.4L1057.7,97.6L1052.2,99.3L1051.1,103.1L1046.3,103.9L1040.8,110.3L1036.5,95.8L1038.0,91.2L1062.6,76.7L1065.2,72.0L1051.4,78.7L1048.8,74.6L1040.6,75.7L1032.7,81.3L1035.3,83.3L1023.3,84.5L1023.5,82.1L1018.6,81.6L994.6,83.7L972.2,98.0L981.8,101.2L987.3,99.8L992.0,106.3L987.8,118.9L982.0,126.0L971.4,135.6L963.2,136.0L948.1,147.7L954.2,157.6L953.1,163.3L944.8,165.6L943.7,157.8L946.0,157.3L939.2,153.2L941.1,148.4L927.6,150.6L931.1,145.5L929.5,143.8L918.1,149.6L916.5,151.1L920.8,155.4L931.7,155.4L921.6,163.9L930.3,174.6L928.3,177.9L930.9,180.7L929.6,186.1L920.0,198.3L911.3,204.2L895.1,208.8L894.0,212.3L887.9,207.7L879.6,214.2L890.5,235.3L890.1,241.1L877.3,251.3L877.0,246.9L861.2,235.3L858.5,249.2L870.3,261.5L874.3,275.6L865.3,270.7L861.2,258.4L856.2,252.0L855.7,254.0L857.0,241.9L851.9,223.6L846.3,227.7L842.5,226.6L842.9,219.3L833.7,204.2L830.8,204.1L830.1,207.3L819.7,208.4L818.2,212.9L798.6,227.0L797.1,245.5L789.8,253.4L777.1,226.7L774.2,208.9L767.4,210.5L754.4,195.4L726.0,194.3L723.1,189.7L717.5,191.9L707.4,187.3L702.9,179.7L696.1,180.3L705.1,197.6L705.8,193.4L707.6,194.1L708.2,200.1L715.2,199.7L722.7,192.2L724.2,199.3L733.6,205.7L727.3,212.6L726.9,216.9L719.3,222.6L698.4,233.3L681.9,237.9L679.3,224.1L668.1,209.1L666.1,201.2L653.9,186.6L654.8,181.8L651.6,188.0L646.9,180.7L656.7,203.1L660.9,206.8L662.9,218.0L681.4,238.7L679.5,240.9L685.5,245.2L706.1,239.9L705.9,244.5L695.4,265.9L671.7,288.4L668.3,295.4L667.1,301.4L672.4,315.7L673.3,328.7L669.1,335.5L654.4,345.6L657.0,358.7L647.3,365.4L646.2,375.4L633.6,388.8L625.8,392.7L606.3,395.6L602.4,393.3L601.9,385.1L592.3,369.9L589.3,353.4L581.5,339.9L581.5,332.4L587.5,315.5L581.9,296.6L572.0,283.6L574.0,267.5L571.1,264.0L562.8,265.7L557.9,259.0L537.9,264.2L515.6,263.8L504.8,255.7L491.5,239.4L488.3,230.9L493.0,219.7L490.4,207.1L498.4,192.6L513.9,180.4L514.7,171.7L525.4,161.0L537.3,163.0L548.8,158.2L574.3,155.7L579.3,157.2L576.9,167.6L604.6,179.3L607.9,172.7L612.4,170.7L635.7,177.3L642.3,175.0L651.1,177.0L658.2,164.7L658.7,158.1L631.7,158.0L627.1,148.7L636.8,142.9L650.3,140.2L665.6,143.8L676.3,140.4L660.3,129.5L668.1,122.8L654.9,126.1L659.3,129.9L651.5,132.4L647.0,129.2L649.6,126.7L641.6,125.1L631.8,138.4L635.4,143.4L627.7,146.4L623.1,143.8L619.3,144.7L619.9,147.1L615.8,146.1L620.3,154.7L617.4,153.9L617.5,158.8L615.4,158.9L605.6,146.1L606.1,141.2L585.8,127.9L583.2,129.1L584.0,133.3L602.7,146.4L597.6,145.5L598.2,150.6L595.2,153.6L593.0,146.8L572.3,132.4L564.8,136.5L554.0,136.7L553.8,140.7L546.7,143.6L544.5,151.1L537.4,158.0L527.1,160.4L523.5,157.1L516.0,157.3L514.4,136.9L539.8,133.6L540.4,127.0L529.6,118.1L539.0,118.2L538.0,114.4L548.4,113.3L559.1,103.4L569.9,102.0L572.0,100.3L569.9,95.4L571.2,90.1L577.7,88.0L578.7,92.2L574.7,95.5L578.8,100.4L606.4,99.0L611.5,96.5L612.5,89.1L620.6,90.4L621.5,85.8L618.1,83.2L636.4,80.4L616.6,81.0L611.7,78.1L612.4,69.9L624.6,63.5L619.9,60.5L614.4,61.4L611.9,65.8L600.7,71.3L598.4,76.0L603.7,80.2L597.5,84.7L594.5,93.4L585.2,95.9L577.0,82.2L570.7,86.1L562.1,85.2L560.0,73.9L577.5,65.6L590.9,54.5L621.9,43.8L633.4,43.3L643.3,45.7L639.2,46.6L642.7,48.7L659.8,50.3L674.2,55.7L674.4,57.9L665.7,60.5L649.3,58.4L654.4,60.9L654.9,65.8L661.4,67.7L659.8,64.6L661.9,63.4L669.6,65.4L672.2,64.6L670.1,62.2L677.5,58.9L683.4,60.3L685.2,58.0L681.8,52.0L690.7,53.1L692.5,54.9L688.5,57.2L691.0,58.3L714.3,51.0L716.7,51.2L713.6,53.2L730.4,51.0L734.0,53.0L737.6,50.8L734.3,48.8L736.0,47.7L761.2,53.6L763.3,51.8L756.2,49.0L755.4,43.8L763.4,37.8L774.1,38.0L771.7,42.6L774.7,45.9L774.0,50.5L777.5,52.5L770.0,59.5L773.6,60.0L781.9,54.7L781.5,50.6L777.3,48.5L779.8,45.1L775.7,42.4L781.4,40.2L780.7,37.8L783.9,39.6L782.6,42.8L786.0,43.4L784.6,41.0L789.9,39.7L802.3,41.4L799.2,35.1L819.2,34.2L816.6,32.4L820.3,30.2L863.3,25.9L874.7,21.7Z M196.2,20.7L189.2,22.6L184.5,21.5L196.2,20.7Z M622.5,21.1L615.4,22.5L609.8,21.7L616.7,19.1L622.5,21.1Z M196.8,18.6L192.9,19.3L187.7,19.3L191.0,17.8L196.8,18.6Z M241.5,19.3L233.3,20.4L231.7,17.7L241.5,19.3Z M210.0,16.3L228.4,21.0L211.0,19.4L214.1,18.4L210.0,16.3Z M877.0,19.6L859.1,20.9L867.5,16.2L877.0,19.6Z M577.2,15.2L612.4,17.5L594.6,24.7L577.2,15.2Z M599.2,14.0L631.0,14.0L617.1,16.0L599.2,14.0Z M707.4,14.0L694.9,14.0L686.2,14.0L707.4,14.0Z M860.7,17.7L845.0,17.2L833.0,14.0L848.1,14.0L861.5,14.7L860.7,17.7Z M251.4,14.0L272.3,16.2L256.5,19.9L237.8,14.0L251.4,14.0Z M292.9,14.0L348.2,14.0L329.8,14.0L336.7,14.0L318.7,14.7L300.5,16.2L305.3,18.9L291.5,23.3L297.4,24.7L289.0,26.7L260.7,25.7L266.1,23.4L264.6,21.0L275.0,22.2L265.5,19.4L274.6,16.2L268.8,14.0L284.9,14.0L266.7,14.0L254.0,14.0L292.9,14.0Z M421.8,14.0L478.1,14.0L443.1,14.0L474.2,14.0L470.8,14.0L494.2,14.0L505.5,14.0L480.7,14.0L488.0,14.0L481.7,18.2L481.8,21.8L485.6,24.0L475.5,25.2L481.3,27.0L482.1,29.8L478.7,30.1L482.8,33.0L469.5,36.2L473.5,40.0L465.6,39.5L475.3,45.0L463.2,42.5L464.3,44.7L460.7,46.5L473.4,46.8L418.1,62.3L408.5,71.6L409.8,74.2L406.8,80.1L391.3,77.6L380.6,68.4L373.2,56.6L383.0,47.5L370.9,48.5L372.0,44.5L381.4,45.3L367.3,41.7L370.8,38.6L358.6,28.9L327.2,27.1L318.0,23.9L332.7,22.7L312.0,20.5L336.0,16.0L328.7,14.0L347.0,14.0L345.7,14.0L384.5,14.0L403.1,14.0L396.0,14.0L421.8,14.0Z"/>
+
+          <path class="wh-arc" d="M 905.4 204.9 Q 740 85 577.4 112.0"/>
+          <path class="wh-arc" d="M 905.4 204.9 Q 560 12 214.7 155.2"/>
+          <path class="wh-arc" d="M 905.4 204.9 Q 930 172 946.5 155.2"/>
+          <path class="wh-arc" d="M 905.4 204.9 Q 958 188 986.7 161.2"/>
+          <path class="wh-arc" d="M 905.4 204.9 Q 918 202 929.0 196.8"/>
+
+          <g>
+            <circle cx="905.4" cy="204.9" r="4.5" class="wh-origin-dot"/>
+            <text x="896" y="222" text-anchor="end" class="wh-origin-label">Shenzhen Supply Hub</text>
+          </g>
+
+          <g class="wh-pin active" data-wh="us" tabindex="0">
+            <circle cx="214.7" cy="155.2" r="26" fill="url(#hubGlow)"/>
+            <circle cx="214.7" cy="155.2" r="7" class="pin-pulse"/>
+            <circle cx="214.7" cy="155.2" r="5.5" class="pin-core"/>
+            <path class="wh-leader" d="M 214.7 148 L 214.7 118"/>
+            <rect x="130" y="72" width="170" height="46" rx="10" class="wh-tag-bg"/>
+            <text x="215" y="92" text-anchor="middle" class="wh-tag-title">US Warehouse</text>
+            <text x="215" y="109" text-anchor="middle" class="wh-tag-sub">LA · East Coast Hubs</text>
+          </g>
+
+          <g class="wh-pin" data-wh="eu" tabindex="0">
+            <circle cx="577.4" cy="112.0" r="26" fill="url(#hubGlow)"/>
+            <circle cx="577.4" cy="112.0" r="7" class="pin-pulse" style="animation-delay:.4s"/>
+            <circle cx="577.4" cy="112.0" r="5.5" class="pin-core"/>
+            <path class="wh-leader" d="M 577.4 105 L 577.4 76"/>
+            <rect x="497" y="30" width="160" height="46" rx="10" class="wh-tag-bg"/>
+            <text x="577" y="50" text-anchor="middle" class="wh-tag-title">EU Warehouse</text>
+            <text x="577" y="67" text-anchor="middle" class="wh-tag-sub">Germany · UK</text>
+          </g>
+
+          <g class="wh-pin" data-wh="kr" tabindex="0">
+            <circle cx="946.5" cy="155.2" r="22" fill="url(#hubGlow)"/>
+            <circle cx="946.5" cy="155.2" r="6.5" class="pin-pulse" style="animation-delay:.8s"/>
+            <circle cx="946.5" cy="155.2" r="5.5" class="pin-core"/>
+            <path class="wh-leader" d="M 943 149 L 908 106 L 872 106"/>
+            <rect x="726" y="83" width="146" height="46" rx="10" class="wh-tag-bg"/>
+            <text x="799" y="103" text-anchor="middle" class="wh-tag-title">Korea Warehouse</text>
+            <text x="799" y="120" text-anchor="middle" class="wh-tag-sub">Seoul · Incheon</text>
+          </g>
+
+          <g class="wh-pin" data-wh="jp" tabindex="0">
+            <circle cx="986.7" cy="161.2" r="24" fill="url(#hubGlow)"/>
+            <circle cx="986.7" cy="161.2" r="6.5" class="pin-pulse" style="animation-delay:1.2s"/>
+            <circle cx="986.7" cy="161.2" r="5.5" class="pin-core"/>
+            <path class="wh-leader" d="M 992 156 L 1018 118"/>
+            <rect x="938" y="72" width="160" height="46" rx="10" class="wh-tag-bg"/>
+            <text x="1018" y="92" text-anchor="middle" class="wh-tag-title">Japan Warehouse</text>
+            <text x="1018" y="109" text-anchor="middle" class="wh-tag-sub">Tokyo · Osaka</text>
+          </g>
+
+          <g class="wh-pin" data-wh="tw" tabindex="0">
+            <circle cx="929.0" cy="196.8" r="22" fill="url(#hubGlow)"/>
+            <circle cx="929.0" cy="196.8" r="6.5" class="pin-pulse" style="animation-delay:1.6s"/>
+            <circle cx="929.0" cy="196.8" r="5.5" class="pin-core"/>
+            <path class="wh-leader" d="M 935 201 L 972 232"/>
+            <rect x="936" y="232" width="162" height="46" rx="10" class="wh-tag-bg"/>
+            <text x="1017" y="252" text-anchor="middle" class="wh-tag-title">Taiwan Warehouse</text>
+            <text x="1017" y="269" text-anchor="middle" class="wh-tag-sub">Taipei</text>
+          </g>
+        </svg>
       </div>
-      <div class="ad-loopback reveal" style="--i:5">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12a8 8 0 1 1 2.34 5.66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 9v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Results feed back into the next test · 05 → 01</span>
+
+      <div class="wh-cards">
+        <article class="wh-card active reveal" data-wh="us" style="--i:0">
+          <div class="wh-card-top"><h3>US Warehouse</h3><span class="wh-code">US</span></div>
+          <span class="wh-hub">LA · East Coast</span>
+        </article>
+        <article class="wh-card reveal" data-wh="eu" style="--i:1">
+          <div class="wh-card-top"><h3>EU Warehouse</h3><span class="wh-code">EU</span></div>
+          <span class="wh-hub">Germany · UK</span>
+        </article>
+        <article class="wh-card reveal" data-wh="jp" style="--i:2">
+          <div class="wh-card-top"><h3>Japan Warehouse</h3><span class="wh-code">JP</span></div>
+          <span class="wh-hub">Tokyo · Osaka</span>
+        </article>
+        <article class="wh-card reveal" data-wh="kr" style="--i:3">
+          <div class="wh-card-top"><h3>Korea Warehouse</h3><span class="wh-code">KR</span></div>
+          <span class="wh-hub">Seoul · Incheon</span>
+        </article>
+        <article class="wh-card reveal" data-wh="tw" style="--i:4">
+          <div class="wh-card-top"><h3>Taiwan Warehouse</h3><span class="wh-code">TW</span></div>
+          <span class="wh-hub">Taipei</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ STRATEGY LIST ============ -->
-  <section class="section section-tint">
+  <!-- ============ OPTIMIZATION LOGIC ============ -->
+  <section class="section section-tint" id="ops-logic">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Seven Principles Behind Every Store Build</h2>
-        <p>These principles guide our work from initial research through launch and ongoing improvement.</p>
+        <h2>Marketplace Growth Logic</h2>
       </div>
-      <ol class="strategy-flow">
-        <li class="sf-card reveal" style="--i:0">
-          <span class="sf-ico"><img src="../assets/img/icons/brand-strategy.svg" alt="" loading="lazy"></span>
-          <p>Understand the client's needs and current business first, then design the store's business logic around them.</p>
+      <ol class="opt-visual-grid">
+        <li class="ovg-card reveal" style="--i:0">
+          <div class="ovg-media">
+            <img src="../assets/img/ops/opt-01-pricing.webp" alt="Selection &amp; Pricing" width="800" height="500" loading="lazy">
+            <span class="ovg-num">01</span>
+          </div>
+          <div class="ovg-body">
+            <h3>Selection &amp; Pricing</h3>
+            <p>Margin math · Hero SKU focus</p>
+          </div>
         </li>
-        <li class="sf-card reveal" style="--i:1">
-          <span class="sf-ico"><img src="../assets/img/icons/market-research.svg" alt="" loading="lazy"></span>
-          <p>Use market research to identify the questions and concerns customers bring to the page.</p>
+        <li class="ovg-card reveal" style="--i:1">
+          <div class="ovg-media">
+            <img src="../assets/img/ops/opt-02-visual.webp" alt="Visuals &amp; Conversion" width="800" height="500" loading="lazy">
+            <span class="ovg-num">02</span>
+          </div>
+          <div class="ovg-body">
+            <h3>Visuals &amp; Conversion</h3>
+            <p>Local keywords · Main images &amp; A+</p>
+          </div>
         </li>
-        <li class="sf-card reveal" style="--i:2">
-          <span class="sf-ico"><img class="ico-tint" src="../assets/img/icons/ui/team.svg" alt="" loading="lazy"></span>
-          <p>Set clear communication checkpoints so progress stays transparent and moves efficiently.</p>
+        <li class="ovg-card reveal" style="--i:2">
+          <div class="ovg-media">
+            <img src="../assets/img/ops/opt-03-growth.webp" alt="Ads &amp; Campaigns" width="800" height="500" loading="lazy">
+            <span class="ovg-num">03</span>
+          </div>
+          <div class="ovg-body">
+            <h3>Ads &amp; Campaigns</h3>
+            <p>Lower ACOS · Peak rank push</p>
+          </div>
         </li>
-        <li class="sf-card reveal" style="--i:3">
-          <span class="sf-ico"><img src="../assets/img/icons/page-design.svg" alt="" loading="lazy"></span>
-          <p>Create custom copy and brand visuals that are distinctive, appealing and true to the brand.</p>
-        </li>
-        <li class="sf-card reveal" style="--i:4">
-          <span class="sf-ico"><img class="ico-tint" src="../assets/img/icons/ui/pipeline.svg" alt="" loading="lazy"></span>
-          <p>Set up product tags and collections so future catalog updates are easier to manage.</p>
-        </li>
-        <li class="sf-card reveal" style="--i:5">
-          <span class="sf-ico"><img class="ico-tint" src="../assets/img/icons/ui/target.svg" alt="" loading="lazy"></span>
-          <p>Structure content around the customer journey so higher conversion follows naturally.</p>
-        </li>
-        <li class="sf-card reveal" style="--i:6">
-          <span class="sf-ico"><img src="../assets/img/icons/ads.svg" alt="" loading="lazy"></span>
-          <p>Use real data from our in-house media buying team to keep improving the site.</p>
+        <li class="ovg-card reveal" style="--i:3">
+          <div class="ovg-media">
+            <img src="../assets/img/ops/opt-04-fulfillment.webp" alt="Fulfillment &amp; Turnover" width="800" height="500" loading="lazy">
+            <span class="ovg-num">04</span>
+          </div>
+          <div class="ovg-body">
+            <h3>Fulfillment &amp; Turnover</h3>
+            <p>Local restock · Review defense</p>
+          </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ CTA BAND ============ -->
-
-<!-- FAQ:START -->
+  <!-- ============ FAQ ============ -->
+  <!-- FAQ:START -->
   <section class="section faq-section" aria-labelledby="faq-operation-title">
     <div class="wrap">
       <div class="sec-head center reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 id="faq-operation-title">E-commerce Operations: Common Questions</h2>
-        <p>What we manage across brand stores and marketplaces, and what we need for an initial review.</p>
+        <h2 id="faq-operation-title">Frequently Asked Questions</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>What can MadSpace manage?</summary>
-          <p>Work may include Shopify store setup and improvements, localized product pages and content, paid media, competitor reviews, promotion planning and day-to-day marketplace operations.</p>
+          <summary>What does marketplace operations cover?</summary>
+          <p>SKU pricing, store setup and Brand Registry, localized visuals and listings, freight and warehouse inbound, paid ads, peak promos, and customer support.</p>
         </details>
         <details class="faq-item">
-          <summary>Can you continue selling after a crowdfunding campaign?</summary>
-          <p>Yes. We can move campaign traffic and customer interest into a brand store or marketplace, then continue local sales and marketing.</p>
+          <summary>How long does a 0–1 marketplace launch take?</summary>
+          <p>Typically 4–6 weeks. Crowdfunding brands can prepare in parallel for an immediate post-campaign rollout.</p>
         </details>
         <details class="faq-item">
-          <summary>Which e-commerce channels do you support?</summary>
-          <p>Current services cover Shopify, Amazon, Rakuten in Japan, and Taiwan platforms including momo, PChome and Shopee.</p>
+          <summary>Which marketplaces and warehouse regions are supported?</summary>
+          <p>Amazon, Rakuten, TikTok Shop, Shopee, Temu, and Coupang—backed by local warehouses in the US, Europe, Japan, South Korea, and Taiwan.</p>
         </details>
         <details class="faq-item">
-          <summary>What do you need for an initial review?</summary>
-          <p>Share the brand and products, current sales channels, target markets and any performance data you can provide. The team will reply within 24 hours to discuss the right operating model.</p>
+          <summary>Can we launch without a local entity or overseas team?</summary>
+          <p>Yes. Our local teams and warehouses in the US, Japan, and Taiwan support compliant onboarding and local fulfillment.</p>
         </details>
       </div>
     </div>
   </section>
-<!-- FAQ:END -->
+  <!-- FAQ:END -->
 
-  <section class="cta-band">
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band cta-band-op">
     <div class="wrap cta-inner">
-      <h2 class="reveal">Book an Operations Consultation</h2>
-      <p class="reveal" style="--i:1">Tell us about your brand and products. Our operations team will contact you within 24 hours to assess the right DTC store and marketplace operations plan.</p>
+      <h2 class="reveal">Book a Marketplace Operations Audit</h2>
+      <p class="reveal" style="--i:1">Share your brand and product details—our team replies within 24 hours.</p>
       <a class="btn btn-onblue reveal" style="--i:2" href="contact">Contact Us <span class="arr">→</span></a>
     </div>
   </section>
@@ -933,12 +1102,59 @@
   </div>
 </footer>
 
-<!-- video lightbox -->
-<div class="lightbox" role="dialog" aria-label="Video player">
-  <button class="lightbox-close" aria-label="Close">✕</button>
-  <video controls playsinline poster="../assets/img/video-poster.jpg"></video>
-</div>
+<script src="../js/site.js?v=20261222-full1" defer></script>
+<script>
+(function () {
+  'use strict';
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href$="/dtc"], a[href="dtc"], a[href$="/operation"], a[href="operation"]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href && !href.endsWith('.html')) a.setAttribute('href', href + '.html');
+    });
+  }
+  document.querySelectorAll('[data-nav-dropdown]').forEach(function (item) {
+    if (item.dataset.ddInit) return;
+    item.dataset.ddInit = '1';
+    var trigger = item.querySelector('.nav-dropdown-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = item.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) {
+        item.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && item.classList.contains('open')) {
+        item.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+  });
 
-<script src="../js/site.js?v=20261216-studies1" defer></script>
+  var pins = document.querySelectorAll('.wh-pin[data-wh]');
+  var cards = document.querySelectorAll('.wh-card[data-wh]');
+  function activateWh(id) {
+    pins.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-wh') === id); });
+    cards.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-wh') === id); });
+  }
+  pins.forEach(function (p) {
+    var id = p.getAttribute('data-wh');
+    p.addEventListener('mouseenter', function () { activateWh(id); });
+    p.addEventListener('click', function () { activateWh(id); });
+    p.addEventListener('focus', function () { activateWh(id); });
+  });
+  cards.forEach(function (c) {
+    var id = c.getAttribute('data-wh');
+    c.addEventListener('mouseenter', function () { activateWh(id); });
+    c.addEventListener('click', function () { activateWh(id); });
+  });
+})();
+</script>
 </body>
 </html>
